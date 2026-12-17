@@ -19,6 +19,13 @@ var CONFIG = {
   SEND_AUTOREPLY: true,                                     // 申込者への確認メール
   MAX_ATTACH_BYTES: 20 * 1024 * 1024,                       // 添付合計の上限（Gmail上限25MB以内）
   MAX_EMAILS: 4,
+  // 確認メール・返信先に使える申込者メールのドメイン（サブドメインも可）。外部宛には送らない
+  ALLOWED_DOMAINS: ['penta-ocean.co.jp', 'shinshu.dev'],
+  // 送信回数の制限（固定ウィンドウ）
+  RATE_WINDOW_SEC: 600,         // 集計単位：10分
+  RATE_LIMIT_GLOBAL: 30,        // 10分あたり全体で最大30件
+  RATE_LIMIT_PER_EMAIL: 5,      // 10分あたり同一メールアドレスで最大5件
+  MIN_MAIL_QUOTA: 20,           // 1日の送信残数がこれ未満なら確認メールを止める（社内通知を優先）
   SIGNATURE: [
     '---------------------------------------------',
     '',
@@ -87,6 +94,7 @@ function doPost(e) {
       return { label: String(f.label || '').slice(0, 200), value: String(f.value || '').slice(0, 20000) };
     });
     if (fields.length === 0 || fields.length > 300) throw new Error('入力内容が不正です');
+    if (rateLimited_('all', CONFIG.RATE_LIMIT_GLOBAL)) throw new Error(RATE_MSG);
 
     // 添付（base64 → Blob）
     var total = 0, blobs = [], attachLines = [];
@@ -110,7 +118,10 @@ function doPost(e) {
     // 申込者アドレス
     var emails = (req.emails || []).map(String).filter(function (m, i, arr) {
       return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(m) && arr.indexOf(m) === i;
-    }).slice(0, CONFIG.MAX_EMAILS);
+    }).filter(isAllowedDomain_).slice(0, CONFIG.MAX_EMAILS);
+    emails.forEach(function (m) {
+      if (rateLimited_('e:' + m.toLowerCase(), CONFIG.RATE_LIMIT_PER_EMAIL)) throw new Error(RATE_MSG);
+    });
 
     var date = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd(EEE) HH:mm:ss');
     var body = buildBody_(fields, attachLines);
@@ -145,7 +156,7 @@ function doPost(e) {
     GmailApp.sendEmail(CONFIG.TO, meta.subject, mainPlain, mainOpt);
 
     // 2) 確認メール（失敗しても受付は成功扱い）
-    if (CONFIG.SEND_AUTOREPLY && emails.length) {
+    if (CONFIG.SEND_AUTOREPLY && emails.length && MailApp.getRemainingDailyQuota() >= CONFIG.MIN_MAIL_QUOTA) {
       var replyText = [
         meta.replyIntro, '',
         '下記の内容でお問い合わせが完了しました。',
@@ -305,6 +316,35 @@ function buildTehaiPaste_(fields) {
           '　※表で貼り付けられない場合は、添付「手配表貼り付け用.txt」を開いて全文コピー → A1 に貼り付けてください。\n' +
           '　※入力のない項目は空欄です。「その他の入力」は備考欄にまとめています。'
   };
+}
+
+// ---------- 悪用対策 ----------
+var RATE_MSG = '短時間に送信が集中しています。しばらく時間をおいて、もう一度お試しください。';
+
+// 許可ドメイン(サブドメイン含む)のメールアドレスか
+function isAllowedDomain_(addr) {
+  var domain = String(addr).split('@').pop().toLowerCase();
+  return CONFIG.ALLOWED_DOMAINS.some(function (d) {
+    return domain === d || domain.slice(-(d.length + 1)) === '.' + d;
+  });
+}
+
+// 一定時間(固定ウィンドウ)内の回数が上限を超えていれば true。呼ぶたびに1回カウントする。
+function rateLimited_(key, limit) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    var cache = CacheService.getScriptCache();
+    var bucket = Math.floor(Date.now() / (CONFIG.RATE_WINDOW_SEC * 1000));
+    var k = 'rl:' + bucket + ':' + key;
+    if (k.length > 240) k = k.slice(0, 240); // キー長の上限対策
+    var n = parseInt(cache.get(k) || '0', 10);
+    if (n >= limit) return true;
+    cache.put(k, String(n + 1), CONFIG.RATE_WINDOW_SEC + 60);
+    return false;
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function escHtml_(t) {
