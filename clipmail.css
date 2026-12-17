@@ -1,0 +1,294 @@
+@charset "UTF-8";
+
+/* -------ここからWebCAM用---------- */
+.cam_table_media {
+    display: none;
+}
+
+/* 料金シミュレーション */
+input[type="number"] {
+    padding: 4px;
+    font-size: large;
+}
+.button_cal {
+    background-color: #4ca7bb;
+    width: 50%;
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-size: 1.1em;
+    padding: 12px;
+    position: relative;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    margin: 10px auto 30px;
+}
+
+@media (max-width: 768px) {
+    .cam_table {
+        display: none;
+    }
+    .cam_table_media {
+        display: block;
+    }
+}
+
+/* -------ここまでWebCAM用---------- */
+
+.button {
+    background-color: #4ca7bb;
+    width: 100%;
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-size: 1.1em;
+    padding: 12px;
+    position: relative;
+    padding-right: 30px;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    margin: 20px auto 10px;
+}
+
+.button:hover {
+    color: #fff;
+    background-color: rgba(76, 167, 187, 0.8);
+}
+
+.button::after {
+    /* 背景の表示設定 */
+    content: "";
+    margin: auto;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border-radius: 50%;
+}
+.button::before {
+    /* 三角形の表示設定 */
+    content: "";
+    margin: auto;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 25px; /* 要素の左からの距離 */
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 15px solid #4ca7bb;
+    z-index: 999;
+}
+
+.button_back {
+    display: block;
+    background-color: #9fa0a0;
+    width: 100%;
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-size: 1.2rem;
+    padding: 12px;
+    position: relative;
+    padding-right: 30px;
+    text-decoration: none;
+    text-align: center;
+    margin: 20px auto 30px;
+}
+.button_back:hover {
+    color: #fff;
+    background-color: rgba(159, 160, 160, 0.8);
+}
+.button_back::after {
+    /* 背景の表示設定 */
+    content: "";
+    margin: auto;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border-radius: 50%;
+}
+.button_back::before {
+    /* 三角形の表示設定 */
+    content: "";
+    margin: auto;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 25px; /* 要素の左からの距離 */
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 15px solid #9fa0a0;
+    z-index: 999;
+}
+
+/* ここから担当者アコーディオンメニュー */
+details summary {
+    margin: 0 0 15px 10px;
+    position: relative;
+    display: block; /* 矢印を消す */
+    padding: 10px 10px 10px 60px; /* アイコンの余白を開ける */
+    cursor: pointer; /* カーソルをポインターに */
+    transition: 0.2s;
+}
+
+/* summary:hover {
+    background-color: #ccebfb;
+} */
+summary::-webkit-details-marker {
+    display: none; /* 矢印を消す */
+}
+
+/* 疑似要素でアイコンを表示 */
+summary:before,
+summary:after {
+    content: "";
+    margin: auto 0 auto 10px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 15px;
+}
+/* 三角形ホバーで丸背景表示 */
+summary:hover:before {
+    width: 30px;
+    height: 30px;
+    border-radius: 50px;
+    background-color: #cbe8e8;
+    transition: 0.2s;
+}
+/* 三角形の指定 */
+summary:after {
+    top: 29px;
+    left: 23px;
+    width: 10px;
+    height: 40px;
+    border: 7px solid transparent;
+    border-top: 11px solid #4c9fb2;
+    box-sizing: border-box;
+    /* transition: 0.1s; */
+}
+
+/* オープン時のスタイル */
+/* details[open] summary {
+    background-color: #ccebfb;
+} */
+details[open] summary:after {
+    transform: rotate(-180deg); /* アイコンを回転 */
+    left: 23px; /* 位置を調整 */
+    top: -32px; /* 位置を調整 */
+}
+
+/* アニメーション */
+details[open] .details-content {
+    animation: fadeIn 0.5s ease;
+}
+/* ここまで担当者アコーディオンメニュー */
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.line-left{
+    margin-bottom: 25px;
+}
+
+/* .line-leftの前に記号「｜」を#00acc3の色でいれたい */
+.line-left::before {
+    left: 0;
+    content: "|";
+    margin-left: -18px;
+    margin-right: 10px;
+    color: #00acc3;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* conf用 */
+table tr {
+    padding: 5px 0;
+}
+
+.resizeimage img {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+}
+
+.disp-pc{
+    display: block;
+}
+.disp-sp{
+    display: none;
+}
+.indent {
+    padding-left: 1em;
+    text-indent: -1em;
+}
+
+@media (max-width: 768px) {
+    .disp-pc{
+        display: none;
+    }
+    .disp-sp{
+        display: block;
+    }
+    .resizeimage img {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+    }
+    /* conf用 */
+    table th {
+        display: block;
+        width: 100%;
+        padding: 2px 0 2px 5px;
+    }
+    table td {
+        display: block;
+        width: 100%;
+        padding: 0;
+        text-align: center;
+    }
+    /* ここから担当者アコーディオンメニュー */
+    details summary {
+        margin: 0 0 15px -20px;
+        position: relative;
+        display: block; /* 矢印を消す */
+        padding: 10px 10px 10px 60px; /* アイコンの余白を開ける */
+        cursor: pointer; /* カーソルをポインターに */
+        transition: 0.2s;
+    }
+        /* ここまで担当者アコーディオンメニュー */
+        
+        /* .文字の左側に記号「｜」を#00acc3の色でいれたい */
+    .line-left::before {
+        left: 0;
+        content: "|";
+        margin-left: 0px;
+        margin-right: 10px;
+        color: #00acc3;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+}
+
