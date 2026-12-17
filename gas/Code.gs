@@ -115,12 +115,12 @@ function doPost(e) {
     var date = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd(EEE) HH:mm:ss');
     var body = buildBody_(fields, attachLines);
     // 詳細版(prisma)のみ：手配表へそのまま貼り付けられるタブ区切りブロックを付ける
-    var pasteBlock = req.form === 'prisma' ? buildTehaiPaste_(fields) : '';
+    var tehai = req.form === 'prisma' ? buildTehaiPaste_(fields) : null;
 
     // 1) 受付通知（社内宛・添付付き）
     var mainOpt = { name: CONFIG.FROM_NAME, replyTo: emails[0] || CONFIG.REPLY_TO_DEFAULT, attachments: blobs };
     applyFrom_(mainOpt);
-    GmailApp.sendEmail(CONFIG.TO, meta.subject, [
+    var mainText = [
       'このメールは自動送信でお送りしています。',
       '以下のとおり' + meta.formName + 'よりお問い合わせがありました。',
       '',
@@ -133,7 +133,16 @@ function doPost(e) {
       '送信日時 : ' + date,
       'ブラウザ : ' + String(req.agent || '').slice(0, 300),
       '------------------------------------------------------------'
-    ].join('\n') + pasteBlock, mainOpt);
+    ].join('\n');
+    var mainPlain = mainText;
+    if (tehai) {
+      // 手配表貼り付け用：HTML表（Gmailからのコピーでセル分割される）＋ タブ区切りtxt添付（確実な予備）
+      mainPlain = mainText + '\n\n' + tehai.note + '\n\n' + tehai.tsv;
+      mainOpt.htmlBody = '<div style="white-space:pre-wrap;">' + escHtml_(mainText) + '</div><br>' +
+        '<div style="white-space:pre-wrap;">' + escHtml_(tehai.note) + '</div><br>' + tehai.html;
+      mainOpt.attachments = blobs.concat([Utilities.newBlob(tehai.tsv, 'text/plain', '手配表貼り付け用.txt')]);
+    }
+    GmailApp.sendEmail(CONFIG.TO, meta.subject, mainPlain, mainOpt);
 
     // 2) 確認メール（失敗しても受付は成功扱い）
     if (CONFIG.SEND_AUTOREPLY && emails.length) {
@@ -249,7 +258,7 @@ function buildTehaiPaste_(fields) {
   function row(cells) {
     var a = [];
     for (var i = 0; i < COLS; i++) a.push(cells[i] == null ? '' : cells[i]);
-    return a.join('\t');
+    return a;
   }
 
   var rows = [
@@ -279,16 +288,27 @@ function buildTehaiPaste_(fields) {
 
   rows.push(row({ 0: '備考：', 1: biko }));
 
-  return [
-    '',
-    '',
-    '============================================================',
-    '▼手配表貼り付け用（下の13行を全選択 → コピー → 手配表の A1 セルに貼り付け）',
-    '　※入力のない項目は空欄です。「その他の入力」は備考欄にまとめています。',
-    '============================================================',
-    rows.join('\n'),
-    '============================================================'
-  ].join('\n');
+  var tsv = rows.map(function (r) { return r.join('\t'); }).join('\n');
+
+  // HTMLメール用の表（Gmailからコピー→Sheetsに貼ると、セルごとに分かれて入る）
+  function h(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var html = '<table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;font-size:12px;">' +
+    rows.map(function (r) {
+      return '<tr>' + r.map(function (c) { return '<td>' + h(c) + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</table>';
+
+  return {
+    tsv: tsv,
+    html: html,
+    note: '▼手配表貼り付け用（下の表を全選択 → コピー → 手配表の A1 セルに貼り付け）\n' +
+          '　※貼り付けは「値のみ貼り付け」（Ctrl+Shift+V）がおすすめです。\n' +
+          '　※表で貼り付けられない場合は、添付「手配表貼り付け用.txt」を開いて全文コピー → A1 に貼り付けてください。\n' +
+          '　※入力のない項目は空欄です。「その他の入力」は備考欄にまとめています。'
+  };
+}
+
+function escHtml_(t) {
+  return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function json_(obj) {
