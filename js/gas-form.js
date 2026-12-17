@@ -128,60 +128,51 @@
     };
   }
 
+  // 白いカードを1枚にまとめて角丸にする（画面共通）
+  function card(inner) {
+    return '<div class="container-fluid mb-0" style="position:relative;background-color:#cdf0ee">' +
+      '<div class="row justify-content-center" style="height:5vh"></div>' +
+      '<div class="row justify-content-center"><div class="col-11 col-md-8 col-lg-6 px-3 px-md-5 py-5" style="z-index:10;background-color:white;border-radius:24px;">' +
+      inner + '</div></div>' +
+      '<div class="row" style="height:10vh"></div></div>';
+  }
+
   function confirmHtml(meta, rows, notice) {
     var trs = rows.map(function (r) {
       return "<tr><th>" + esc(r.label) + "</th><td>" + nl2br(r.value) + "</td></tr>";
     }).join("");
-    return pageHeader(meta.confTitle) +
-      '<div class="container-fluid mb-0" style="position:relative;background-color:#cdf0ee">' +
-      '<div class="row justify-content-center" style="height:5vh"></div>' +
-      '<div class="row justify-content-center"><div class="row justify-content-center col-11 col-md-6 d-flex pt-5" style="z-index:10;background-color:white">' +
-      '<h2 class="col-11 text-dark fs-5">入力内容の確認</h2></div></div>' +
-      '<div class="row d-flex justify-content-center"><div class="col-11 col-md-6 row justify-content-center" style="z-index:10;background-color:white">' +
-      '<div class="border-bottom border-1 col-12 col-md-11 my-4"></div></div></div>' +
-      '<div class="row d-flex justify-content-center"><div class="row justify-content-center col-11 col-md-6 pb-4" style="z-index:10;background-color:white">' +
-      '<p class="col-11 text-dark">以下の内容でよろしければ「送信」ボタンを押して下さい。</p></div></div>' +
-      '<div class="row d-md-flex justify-content-center" style="z-index:10;height:auto"><div class="col-11 col-md-6 d-flex justify-content-center" style="z-index:10;background-color:white">' +
-      '<table style="width:95%;table-layout:fixed;white-space:normal;overflow-wrap:normal;">' + trs + "</table></div></div>" +
-      '<div class="row d-flex justify-content-center"><div class="col-11 col-md-6" style="z-index:10;background-color:white">' +
+    return pageHeader(meta.confTitle) + card(
+      '<h2 class="text-dark fs-5">入力内容の確認</h2>' +
+      '<div class="border-bottom border-1 my-4"></div>' +
+      '<p class="text-dark">以下の内容でよろしければ「送信」ボタンを押して下さい。</p>' +
+      '<table style="width:100%;table-layout:fixed;white-space:normal;overflow-wrap:normal;">' + trs + "</table>" +
       (notice ? '<p class="small text-center mt-3">' + esc(notice) + "</p>" : "") +
       '<div class="col-12 col-md-7" style="margin:0 auto;">' +
       '<button class="button" type="button" data-act="send">送信する</button>' +
-      '<a href="#" class="button_back" data-act="back">戻る</a></div></div></div>' +
-      '<div class="row" style="height:10vh"></div></div>';
+      '<a href="#" class="button_back" data-act="back">戻る</a></div>');
   }
 
   function sendingHtml(meta) {
-    return pageHeader(meta.confTitle) +
-      '<div class="container-fluid" style="background-color:#cdf0ee"><div class="row justify-content-center" style="height:5vh"></div>' +
-      '<div class="row justify-content-center"><div class="col-11 col-md-6 text-center py-5" style="background-color:white;">送信中です。しばらくお待ちください…</div></div></div>';
+    return pageHeader(meta.confTitle) + card('<div class="text-center">送信中です。しばらくお待ちください…</div>');
   }
 
   function thanksHtml(meta) {
     var lead = meta.thanksLead ? "お申込みいただきありがとうございました。<br>" : "";
-    return pageHeader(meta.thanksTitle) +
-      '<div class="container-fluid mb-0" style="position:relative;background-color:#cdf0ee">' +
-      '<div class="row justify-content-center" style="height:5vh"></div>' +
-      '<div class="row justify-content-center"><div class="col-10 col-md-6 d-flex pt-5 ps-5" style="z-index:10;background-color:white"><h2 class="text-dark fs-5">手配申込完了</h2></div></div>' +
-      '<div class="row d-flex justify-content-center"><div class="col-10 col-md-6 d-flex ps-5" style="z-index:10;background-color:white"><div class="border-bottom border-1 col-12 my-4"></div></div></div>' +
-      '<div class="row justify-content-center"><div class="col-10 col-md-6 d-flex justify-content-center pt-5 pb-3" style="z-index:10;background-color:white;"><img src="' + IMG + 'wave_conf.png" alt="wave" width="250px" height="auto"></div></div>' +
-      '<div class="row justify-content-center"><div class="col-10 col-md-6 d-flex justify-content-center py-5" style="z-index:10;background-color:white;">' +
-      '<p class="text-dark text-center">' + lead + "担当者様のメールアドレスにご連絡差し上げますので今しばらくお待ちください。<br>" +
-      '<span class="small">※メールが届かない場合、迷惑メールフォルダもご確認ください。</span></p></div></div>' +
-      '<div class="row justify-content-center"><div class="col-10 col-md-6 d-flex justify-content-center pb-4" style="z-index:10;background-color:white;">' +
-      '<div class="col-12 col-md-5"><a href="#" class="button_back" data-act="done" style="margin:0 auto;">フォームに戻る</a></div></div></div>' +
-      '<div class="row" style="height:10vh"></div></div>';
+    return pageHeader(meta.thanksTitle) + card(
+      '<h2 class="text-dark fs-5">手配申込完了</h2>' +
+      '<div class="border-bottom border-1 my-4"></div>' +
+      '<div class="d-flex justify-content-center pt-3 pb-3"><img src="' + IMG + 'wave_conf.png" alt="wave" width="250px" height="auto"></div>' +
+      '<p class="text-dark text-center py-4">' + lead + "担当者様のメールアドレスにご連絡差し上げますので今しばらくお待ちください。<br>" +
+      '<span class="small">※メールが届かない場合、迷惑メールフォルダもご確認ください。</span></p>' +
+      '<div class="col-12 col-md-5" style="margin:0 auto;"><a href="#" class="button_back" data-act="done" style="margin:0 auto;">フォームに戻る</a></div>');
   }
 
   function errorHtml(meta, detail) {
-    return pageHeader(meta.confTitle) +
-      '<div class="container-fluid" style="background-color:#cdf0ee"><div class="row justify-content-center" style="height:5vh"></div>' +
-      '<div class="row justify-content-center"><div class="col-11 col-md-6 text-center py-5 px-4" style="background-color:white;">' +
-      '<h2 class="text-dark fs-5 mb-4">エラー</h2>' +
+    return pageHeader(meta.confTitle) + card(
+      '<div class="text-center"><h2 class="text-dark fs-5 mb-4">エラー</h2>' +
       '<p>送信に失敗しました。</p><p class="small" style="word-break:break-all;">' + esc(detail) + "</p>" +
-      '<p class="small">時間をおいて再度お試しください。添付が原因の場合は、ファイルなしで送信のうえ、担当者へ直接ご送付ください。</p>' +
-      '<div class="col-12 col-md-7" style="margin:20px auto 0;"><a href="#" class="button_back" data-act="back">戻る</a></div>' +
-      "</div></div></div>";
+      '<p class="small">時間をおいて再度お試しください。添付が原因の場合は、ファイルなしで送信のうえ、担当者へ直接ご送付ください。</p></div>' +
+      '<div class="col-12 col-md-7" style="margin:20px auto 0;"><a href="#" class="button_back" data-act="back">戻る</a></div>');
   }
 
   // ---------- 本体 ----------

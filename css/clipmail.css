@@ -185,7 +185,7 @@ summary:after {
 /* details[open] summary {
     background-color: #ccebfb;
 } */
-details[open] summary:after {
+details.is-open summary:after {
     transform: rotate(-180deg); /* アイコンを回転 */
     left: 23px; /* 位置を調整 */
     top: -32px; /* 位置を調整 */
@@ -292,3 +292,86 @@ table tr {
     }
 }
 
+
+
+/* ---------- 角丸（白いフォームカード） ---------- */
+.form-card {
+    border-radius: 24px;
+}
+
+/* ---------- 注意書きの字下げ（※の折り返し）で子要素が重ならないように ---------- */
+.indent span {
+    text-indent: 0;
+    display: inline;
+}
+
+/* ---------- 添付ファイル ドラッグ＆ドロップ ---------- */
+.file-drop {
+    border: 2px dashed #4ca7bb;
+    border-radius: 16px;
+    background: #f4fbfb;
+    padding: 22px 16px;
+    margin: 8px auto 28px;
+    max-width: 560px;
+    text-align: center;
+    color: #3b5a60;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.file-drop:hover,
+.file-drop:focus-visible {
+    background: #e8f6f7;
+    outline: none;
+}
+.file-drop.is-dragover {
+    background: #d3eef0;
+    border-style: solid;
+    transform: scale(1.01);
+}
+.file-drop__icon {
+    font-size: 1.8rem;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+.file-drop__msg span {
+    font-size: 0.85rem;
+    color: #6b8a90;
+}
+.file-drop__list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    text-align: left;
+}
+.file-drop__list:empty {
+    display: none;
+}
+.file-drop__list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 6px 8px 6px 12px;
+    margin-top: 6px;
+    font-size: 0.9rem;
+}
+.file-drop__name {
+    word-break: break-all;
+    min-width: 0;
+}
+.file-drop__remove {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: #e5eef0;
+    color: #355;
+    line-height: 1;
+    cursor: pointer;
+}
+.file-drop__remove:hover {
+    background: #f3c9c9;
+}
