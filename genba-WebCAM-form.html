@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja" style="scroll-behavior: smooth; overflow-x: hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="pragma" content="no-cache"><!-- ←キャッシュ制御のメタタグはサーバー側で設定する方が効果的らしい -->
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <!-- ビューポートの設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <!-- about this page -->
+    <title>五洋建設　ICTサポートチーム　Webカメラレンタル依頼フォーム</title>
+    <meta name="description" content="㈱プロキュアメントステーション　五洋建設　ICTサポートチーム　Webカメラレンタル依頼フォーム">
+    <meta name="keywords" content="プロキュアメントステーション, 五洋建設, 現場NW支援チーム, ICTサポートチーム, Safie互換, Webカメラ, 購入, 依頼">
+    <!-- CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/css.css">
+    <link rel="stylesheet" href="./css/vc-toggle-switch.css">
+    <!-- TODO:CSSを更新したらここも更新 -->
+    <link rel="stylesheet" href="../css/clipmail.css?v=20260703"><!--clipmail用CSS-->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- JAPANESE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi&family=M+PLUS+Rounded+1c&display=swap" rel="stylesheet">
+    <!-- ALPHABET Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&family=Montserrat&display=swap" rel="stylesheet">
+    <!-- 郵便番号自動入力 -->
+    <script src="https://yubinbango.github.io/yubinbango/yubinbango.js" charset="UTF-8"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VDZLBHTBJ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        
+        gtag('config', 'G-VDZLBHTBJ8');
+    </script>
+</head>
+
+<body class="m-0 p-0" style="font-family: 'M PLUS Rounded 1c'">
+    <!-- contact -->
+    <div class="container-fluid mb-0" id="contact" style="position: relative;">
+        <div class="row justify-content-center" style="background-color: #cdf0ee; height: 10vh"></div>
+        <div class="row justify-content-center" style="background-color: #cdf0ee">
+            <!-- タイトル -->
+            <div class="col-12 justify-content-center py-3" style="background-color: #cdf0ee; background-image: url(images/wave_art.png); background-size:contain; background-repeat: no-repeat; background-position: center;">
+                <div class="row">
+                    <div class="col-3"></div>
+                    <div class="col-6 d-md-flex py-4 px-5 mx-2" style="width: fit-content; background-color: white; border-radius: 50px; align-items: center;">
+                        <h2 class="text-dark mb-0 fs-5 d-inline mt-2 fw-bold">五洋建設ICTサポートチーム</h2>
+                        <img src="images/shinshu_logo.png" alt="信州開発" style="width: 130px; height: auto;" class="ps-3 float-end">
+                    </div>
+                    <div class="col-md-3"></div>
+                </div>
+                <div class="row pt-4">
+                    <div class="col-3"></div>
+                    <div class=" col-12 col-sm-12 col-lg-10 col-xl-8 col-xxl-6 d-flex justify-content-center">
+                        <div class="col-10 d-flex pb-2 " style="z-index: 10;">
+                            <h2 class="text-dark fs-4" style="font-weight: 600;">Webカメラレンタル依頼フォーム</h2>
+                        </div>
+                    </div>
+                    <div class="col-3"></div>
+                </div>
+            </div>
+            <!-- フォーム部分 -->
+            <div class="row justify-content-center mt-5" style="background-color: #cdf0ee; padding-bottom: 10em;">
+                <div class="col-12 col-sm-12 col-lg-10 col-xl-8 col-xxl-6 justify-content-center" style="background-color:white;">
+                    <form data-gas-form data-form="webcam" method="post" class="justify-content-center">
+                    <input type="text" name="_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+                        <!-- ーーーーーーー■レンタル料金表ーーーーーーー -->
+                        <div class="row justify-content-center mt-4">
+                            <div class="col-11 mt-4 mb-4">
+                                <h4 class="mb-4 mt-md-5">レンタル料金表<span class="fs-6">（税込）</span></h4>
+                                <div class="border-bottom border-1 mb-4"></div>
+                            </div>
+                            <div class="row col-12 justify-content-center">
+                                <div class="row cam_table">
+                                    <div class="col-2"></div>
+                                    <div class="col-3"><img src="images/form_cam_1.png" alt="ドーム型カメラ" class="d-block mx-auto mb-3" style="width: 80%; height: auto;"></div>
+                                    <div class="col-3"><img src="images/form_cam_2.png" alt="バレット型カメラ" class="d-block mx-auto mb-3" style="width: 80%; height: auto;"></div>
+                                    <div class="col-3"><img src="images/form_cam_3.png" alt="ウェアラブルカメラ" class="d-block mx-auto mb-3" style="width: 80%; height: auto;"></div>
+                                    <div class="col-2"></div>
+                                    <div class="col-3">
+                                        <p class="text-center">ドーム型カメラ<span class="small">Safie互換360°カメラ<br>(PTZ)タイプ</span></p>
+                                    </div>
+                                    <div class="col-3">
+                                        <p class="text-center">バレット型カメラ<span class="small">Safie互換バレットタイプ</span></p>
+                                    </div>
+                                    <div class="col-3">
+                                        <p class="text-center">ウェアラブルカメラ<span class="small">Safie Goウェアラブルタイプ</span></p>
+                                    </div>
+                                    <div class="col-2 col-lg-2 col-md-3 col-sm-3">
+                                        <table class="table table-bordered" style="width: fit-content;">
+                                            <tr>
+                                                <td class="p-3">月額費用</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="p-3">初期費用</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="p-3">参考年額</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <!-- ドーム型カメラ -->
+                                    <div class="col-3">
+                                        <table class="table table-bordered">
+                                            <tr>
+                                                <td class="text-center fs-4" style="padding: 10px; color:rgb(90,180,200); font-weight: 600;">￥28,600</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-center fs-4" style="padding: 10px; color:rgb(90,180,200); font-weight: 600;">￥36,300</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-center fs-4" style="padding: 10px; color:rgb(90,180,200); font-weight: 600;">￥379,500</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <!-- バレット型カメラ -->
+                                    <div class="col-3">
+                                        <table class="table table-bordered">
+                                            <tr>
+                                                <td class="text-center fs-4" style="padding: 10px; color:rgb(220,140,20); font-weight: 600;">￥17,600</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-center fs-4" style="padding: 10px; color:rgb(220,140,20); font-weight: 600;">￥19,800</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-center fs-4" style="padding: 10px; color:rgb(220,140,20); font-weight: 600;">￥231,000</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <!-- ウェアラブルカメラ -->
+                                    <div class="col-3">
+                                        <table class="table table-bordered">
+                                            <tr>
+                                                <td class="text-center fs-4" style="padding: 10px; color:rgb(220,80,80); font-weight: 600;">￥28,600</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-center fs-4" style="padding: 10px; color:rgb(220,80,80); font-weight: 600;">￥22,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-center fs-4" style="padding: 10px; color:rgb(220,80,80); font-weight: 600;">￥365,200</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- ーーーーーーーレスポンシブ用料金表ーーーーーーー -->
+                                <div class="cam_table_media">
+                                    <div class="row col-12">
+                                        <img src="images/form_cam_1.png" alt="ドーム型カメラ" class="col-6" style="width: 50%; height: auto;">
+                                        <p class="col-6 mt-3">ドーム型カメラ<br><span class="small">Safie互換360°カメラ<br>(PTZ)タイプ</span></p>
+                                    </div>
+                                    <div class="row col-12 mt-3" style="display: block; margin: 0 auto;">
+                                        <table class="table table-bordered">
+                                            <tr>
+                                                <td class="pt-3 text-center">月額費用</td>
+                                                <td class="text-center fs-4" style="color:rgb(90,180,200); font-weight: 600;">￥28,600</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="pt-3 text-center">初期費用</td>
+                                                <td class="text-center fs-4" style="color:rgb(90,180,200); font-weight: 600;">￥36,300</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="pt-3 text-center">参考年額</td>
+                                                <td class="text-center fs-4" style="color:rgb(90,180,200); font-weight: 600;">￥379,500</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="row col-12">
+                                        <img src="images/form_cam_2.png" alt="バレット型カメラ" class="col-6" style="width: 50%; height: auto;">
+                                        <p class="col-6 mt-3">バレット型カメラ<br><span class="small">Safie互換バレットタイプ</span></p>
+                                    </div>
+                                    <div class="row col-12 mt-3" style="display: block; margin: 0 auto;">
+                                        <table class="table table-bordered">
+                                            <tr>
+                                                <td class="pt-3 text-center">月額費用</td>
+                                                <td class="text-center fs-4" style="color:rgb(220,140,20); font-weight: 600;">￥17,600</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="pt-3 text-center">初期費用</td>
+                                                <td class="text-center fs-4" style="color:rgb(220,140,20); font-weight: 600;">￥19,800</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="pt-3 text-center">参考年額</td>
+                                                <td class="text-center fs-4" style="color:rgb(220,140,20); font-weight: 600;">￥231,000</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="row col-12">
+                                        <img src="images/form_cam_3.png" alt="ウェアラブルカメラ" class="col-6" style="width: 50%; height: auto;">
+                                        <p class="col-6 mt-3">ウェアラブルカメラ<br><span class="small">Safie Goウェアラブルタイプ</span></p>
+                                    </div>
+                                    <div class="row col-12 mt-3" style="display: block; margin: 0 auto;">
+                                        <table class="table table-bordered">
+                                            <tr>
+                                                <td class="pt-3 text-center">月額費用</td>
+                                                <td class="text-center fs-4" style="color:rgb(220,80,80); font-weight: 600;">￥28,600</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="pt-3 text-center">初期費用</td>
+                                                <td class="text-center fs-4" style="color:rgb(220,80,80); font-weight: 600;">￥22,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="pt-3 text-center">参考年額</td>
+                                                <td class="text-center fs-4" style="color:rgb(220,80,80); font-weight: 600;">￥365,200</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-7 mb-md-4 d-block mx-auto justify-content-center">
+                                    <a href="pdf/Penta_SafieCam_202602.pdf" target="_blank" rel="noopener" class="d-block mx-auto button">詳しくはこちら</a>
+                                </div>
+                                <div class="col-10">
+                                      <p class="small">※月額費用は月極め（月初～月末締め）です。日割りはございませんのでご了承ください。
+                                      <br>※納品時の送料は初期費用に含んでおります。ご返却時はお客様側で送料をご負担ください。
+                                      <br>
+                                        <span style="color:red;">※返却後は、ICTサポートセンターへ到着した時点で運用中のデータをすべて消去させていただきます。<br>　必要な録画内容は返却前にダウンロード保管してください。</span><br>
+                                        <br>ドーム型カメラ・バレット型カメラ返却先<br>〒274-0063　千葉県船橋市習志野台6-18-2　株式会社プロキュアメントステーション 宛<br>TEL： 050-8885-5591<br>
+                                        <br>ウェアラブルカメラ（SafiePocket2）返却先<br>〒917-0249　福井県小浜市宮の前1-26　Safieレンタル事務局 宛<br> TEL：03-6372-1276
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- ーーーーーーー■料金シミュレーションーーーーーーー -->
+                            <div class="col-11 mt-4 mb-4">
+                                <h4 class="mb-4 mt-md-5">料金シミュレーション</h4>
+                                <div class="border-bottom border-1 mb-4"></div>
+                            </div>
+                            <div class="col-md-11 row justify-content-start">
+                                <div class="col-md-4">
+                                    <label for="months" class="col-form-label">利用月数</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="number" id="months" value="1" min="1" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-md-3"></div>
+                                <div class="col-md-4">
+                                    <label for="camera1" class="col-form-label">ドーム型カメラの個数</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="number" id="camera1" value="0" min="0" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-md-3"></div>
+                                <div class="col-md-4">
+                                    <label for="camera2" class="col-form-label">バレット型カメラの個数</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="number" id="camera2" value="0" min="0" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-md-3"></div>
+                                <div class="col-md-4">
+                                    <label for="camera3" class="col-form-label">ウェアラブルカメラの個数</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="number" id="camera3" value="0" min="0" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-md-3"></div>
+                                <div class="col-12 col-md-9 my-4 d-block ">
+                                    <button class="button_cal" type="button" onclick="calculate()">計算する</button>
+                                </div>
+                                <div class="result row">
+                                    <p class="mb-4">結果は……</p>
+                                    <div class="col-md-4">
+                                        <p>初期費用</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-end"><span id="initialCost" class="fs-4" style="color:rgb(90,180,200); font-weight: 600;">0</span> 円</p>
+                                    </div>
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-4">
+                                        <p>月額費用</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-end"><span id="runningCost" class="fs-4" style="color:rgb(90,180,200);">0</span> 円</p>
+                                    </div>
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-4">
+                                        <p>出精お値引き</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-end"><small>▲　</small><span id="discountAmount" class="fs-4" style="color:rgb(220,80,80); font-weight: 600;">0</span> 円</p>
+                                    </div>
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-4">
+                                        <p>お値引き後月額費用</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-end mb-0"><span id="runningCostAfterDiscount" class="fs-4" style="color:rgb(90,180,200); font-weight: 600;">0</span> 円</p>
+                                    </div>
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-8 border-bottom border-1 mb-4 mt-0 pt-0" style="margin-top: -20px;"></div>
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-4">
+                                        <p>合計</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-end"><span id="subtotal" class="fs-4" style="color:rgb(90,180,200); font-weight: 600;">0</span> 円</p>
+                                    </div>
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-4">
+                                        <small>消費税</small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-end"><span id="taxAmount" class="fs-5" style="color:rgb(90,180,200);">0</span> <small>円</small></p>
+                                    </div>
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-4 pt-md-3 mt-md-2">
+                                        <p>総合計<small>（税込）</small></p>
+                                    </div>
+                                    <div class="col-md-4 mb-0 pb-0 mt-md-2">
+                                        <p class="mb-0 pb-0 text-end"><span id="totalCostWithTax" class="fs-2" style="color:rgb(90,180,200); font-weight: 600;">0</span> 円</p>
+                                    </div>
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-8 border-bottom border-2 mb-4 mt-0 pt-0" style="margin-top: -20px;"></div>
+                                    <p class="small">ドーム型カメラまたはバレット型カメラを2個以上ご依頼いただいた場合、割引が適用されます。</p>
+                                </div>
+                            </div>
+
+                            <!-- ーーーーーーーーーーーーーーーーーーーーー
+                                    ここからフォーム部分
+                            ーーーーーーーーーーーーーーーーーーーーー -->
+                            <div class="row justify-content-center mt-3 mt-md-5">
+                                <div class="col-11 mt-md-4 mb-md-5">
+                                    <h4 class="mb-4 mt-5">工事の情報・レンタル依頼をするカメラ</h4>
+                                    <div class="border-bottom border-1 mb-4"></div>
+                                    <p class="indent">※すべての項目が<span style="color: red;">入力必須</span>となっております。漏れのないようご入力ください。</p>
+                                </div>
+                                <!-- 支店名 -->
+                                <div class="col-md-4"><label for="branch" class="col-form-label">支店名</label></div>
+                                <div class="col-md-5">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <select class="form-select py-2" name="支店名" aria-label="Branch select" id="branch">
+                                            <option disabled selected>支店を選択…</option>
+                                            <option value="本社">本社</option>
+                                            <option value="札幌">札幌</option>
+                                            <option value="東北">東北</option>
+                                            <option value="北陸">北陸</option>
+                                            <option value="東京建築">東京建築</option>
+                                            <option value="東京土木">東京土木</option>
+                                            <option value="名古屋">名古屋</option>
+                                            <option value="大阪">大阪</option>
+                                            <option value="中国">中国</option>
+                                            <option value="四国">四国</option>
+                                            <option value="九州">九州</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-2"></div>
+                                <!-- 建築／土木 -->
+                                <div class="col-md-4"><label for="method" class="col-form-label">建築／土木</label></div>
+                                <div class="col-md-5">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <select class="form-select py-2" name="建_土" aria-label="method select" id="method">
+                                            <option disabled selected>建/土を選択…</option>
+                                            <option value="建築">建築</option>
+                                            <option value="土木">土木</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-2"></div>
+                                <!-- 工事名 -->
+                                <div class="col-md-4"><label for="site-name" class="col-form-label">工事名</label></div>
+                                <div class="col-md-7">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="text" name="工事名" class="form-control py-2" id="site-name" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 郵便番号 -->
+                            <div class="row justify-content-center h-adr">
+                                <span class="p-country-name" style="display:none;">Japan</span>
+                                <div class="col-md-4"><label for="postcode" class="col-form-label">送付先郵便番号（ハイフンなし）</label></div>
+                                <div class="col-md-7">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="text" name="送付先郵便番号" class="form-control py-2 p-postal-code" id="postcode" placeholder="1234567(ハイフンなし)" required>
+                                    </div>
+                                </div>
+                                <!-- 住所 -->
+                                <div class="col-md-4"><label for="site-address" class="col-form-label">送付先住所</label></div>
+                                <div class="col-md-7">
+                                    <div class="form pb-4" style="z-index: 10">
+                                        <input type="text" name="送付先住所" class="form-control py-2 p-region p-locality p-street-address p-extended-address" id="site-address" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-3">
+                                    <p class="col-form-label">利用予定</p>
+                                </div>
+                                <div class="col-md-1"><label for="startDATE" class="col-form-label">開始</label></div>
+                                <div class="col-md-3">
+                                    <div class="form pb-1 pb-md-4">
+                                        <input type="date" class="form-control py-2" name="利用_始" id="startDATE">
+                                    </div>
+                                </div>
+                                <div class="col-md-1"><label for="endDATE" class="col-form-label">～終了</label></div>
+                                <div class="col-md-3">
+                                    <div class="form pb-4">
+                                        <input type="date" class="form-control py-2" name="利用_終" id="endDATE">
+                                    </div>
+                                </div>
+
+                                <div class="col-11 mt-md-1 mb-md-1">
+                                    <p>▽ レンタルするカメラの個数をご入力ください。</p>
+                                </div>
+                                <!-- ドーム型カメラ -->
+                                <div class="col-md-4">
+                                    <label for="cameraA" class="col-form-label">ドーム型カメラの個数</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="number" id="cameraA" name="ドーム型カメラの個数" value="0" min="0" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-md-3"></div>
+                                <!-- バレット型カメラ -->
+                                <div class="col-md-4">
+                                    <label for="cameraB" class="col-form-label">バレット型カメラの個数</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="number" id="cameraB" name="バレット型カメラの個数" value="0" min="0" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-md-3"></div>
+                                <!-- ウェアラブルカメラ -->
+                                <div class="col-md-4">
+                                    <label for="cameraC" class="col-form-label">ウェアラブルカメラの個数</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="number" id="cameraC" name="ウェアラブルカメラの個数" value="0" min="0" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-md-3"></div>
+                                
+                                <!--担当者-->
+                                <div class="col-md-4"><label for="manager-name" class="col-form-label">担当者名</label></div>
+                                <div class="col-md-7">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="text" name="担当者_氏名" class="form-control py-2" id="manager-name" autocomplete="name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4"><label for="manager-email" class="col-form-label">メールアドレス</label></div>
+                                <div class="col-md-7">
+                                    <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                        <input type="email" name="email" class="form-control py-2" id="manager-email" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4"><label for="manager-tel" class="col-form-label">電話番号</label></div>
+                                <div class="col-md-7">
+                                    <div class="form pb-4" style="z-index: 10">
+                                        <input type="text" name="担当者_電話番号" class="form-control py-2" id="manager-tel" autocomplete="tel-national" required>
+                                    </div>
+                                </div>
+                                <!-- ーーーーーーー■ご請求についてーーーーーーー -->
+                                <div class="col-md-11 mt-4 mb-md-5">
+                                    <h4 class="mb-4 mt-5">ご請求について</h4>
+                                    <div class="border-bottom border-1 mb-4"></div>
+                                    <p>電子請求：Eskerにて発行いたします。</p>
+                                    <p class="indent">※すべての項目が<span style="color: red;">入力必須</span>となっております。漏れのないようご入力ください。</p>
+                                </div>
+
+                                <div class="col-md-4 pb-md-4"><label for="site-code" class="col-form-label">納入先番号</label></div>
+                                <div class="col-md-7 pt-md-2">
+                                    <div class="form" style="z-index: 10">
+                                        <input type="text" name="工事番号または部門コード" class="form-control py-2" id="site-code" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="納入担当者" class="col-form-label">納入担当者</label>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="form pb-4" style="z-index: 10">
+                                        <input type="text" name="納入担当者" class="form-control py-2" id="納入担当者" autocomplete="name" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- ーーーーーーー備考・メッセージーーーーーーー -->
+                            <div class="row justify-content-center mt-5">
+                                <div class="row col-12 mt-md-5">
+                                    <div class="col-md-3 ms-md-3">
+                                        <label class="col-form-label">備考・メッセージ</label>
+                                    </div>
+                                    <div class="col-md-8 d-block">
+                                        <div class="form-floating pb-3" style="z-index: 10">
+                                            <textarea name="備考_メッセージ" placeholder="備考・メッセージがありましたらご入力ください。" id="floatingTextarea2" style="width: 100%; height: 200px; border: 1px solid #ced4da; border-radius: 0.25rem;"></textarea>
+                                        </div>
+                                    </div>
+                                    <p class="small mt-md-5 indent">※お問い合わせの際にお預かりした個人情報は、お問い合わせへの対応以外の目的には使用いたしません。
+                                    <br>法令に基づく場合を除き、ご本人の同意なく第三者へ提供することはありません。</p>
+                                </div>
+                                <div class="p-5 d-flex justify-content-center col-12 col-md-7" style="z-index: 10; position: relative;">
+                                    <button class="button" type="submit">内容を確認</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- TODO:JSを更新したらここも更新 -->
+    <script src="js/WebCAM.js"></script>
+    <script src="js/gas-config.js"></script>
+    <script src="js/gas-form.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+
+</html>

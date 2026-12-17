@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ja" style="scroll-behavior: smooth; overflow-x: hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="pragma" content="no-cache">
+    <!-- ←キャッシュ制御のメタタグはサーバー側で設定する方が効果的らしい -->
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <!-- ビューポートの設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <!-- about this page -->
+    <title>五洋建設　ICTサポートチーム　回線手配依頼フォーム（詳細版）</title>
+    <meta name="description" content="㈱プロキュアメントステーション　五洋建設　ICTサポートチーム　回線手配依頼フォーム">
+    <meta name="keywords" content="プロキュアメントステーション, 五洋建設, 現場NW支援チーム, ICTサポートチーム, 現場, ネットワーク, 支援, 依頼">
+    <!-- CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+        input[type="checkbox"] {
+            transform: scale(1.5);
+        }
+        .hidden {
+            display: none;
+        }
+        input:disabled {
+            background-color: #e0e0e0 !important;
+        }
+    </style>
+    <link rel="stylesheet" href="./css/vc-toggle-switch.css">
+    <!-- TODO:CSSを更新したらここも更新 -->
+    <link rel="stylesheet" href="../css/clipmail.css?v=20260703"><!--clipmail用CSS-->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- JAPANESE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi&family=M+PLUS+Rounded+1c&display=swap" rel="stylesheet">
+    <!-- ALPHABET Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&family=Montserrat&display=swap" rel="stylesheet">
+    <!-- 郵便番号自動入力 -->
+    <script src="https://yubinbango.github.io/yubinbango/yubinbango.js" charset="UTF-8"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VDZLBHTBJ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+        
+        gtag("config", "G-VDZLBHTBJ8");
+    </script>
+</head>
+
+<body class="m-0 p-0" style="font-family: 'M PLUS Rounded 1c'">
+    <!-- contact -->
+    <div class="container-fluid mb-0" id="contact" style="position: relative">
+        <div class="row justify-content-center" style="background-color: #cdf0ee; height: 10vh"></div>
+        <div class="row justify-content-center" style="background-color: #cdf0ee">
+            <!-- タイトル -->
+            <div class="col-12 justify-content-center py-3" style="
+                        background-color: #cdf0ee;
+                        background-image: url(images/wave_art.png);
+                        background-size: contain;
+                        background-repeat: no-repeat;
+                        background-position: center;
+                    ">
+                <div class="row">
+                    <div class="col-3"></div>
+                    <div class="col-6 d-md-flex py-4 px-5 mx-2" style="width: fit-content; background-color: white; border-radius: 50px; align-items: center">
+                        <h2 class="text-dark mb-0 fs-5 d-inline mt-2 fw-bold">五洋建設ICTサポートチーム</h2>
+                        <img src="images/shinshu_logo.png" alt="信州開発" style="width: 130px; height: auto" class="ps-3 col-6 col-md-3 float-end">
+                    </div>
+                    <div class="col-md-3"></div>
+                </div>
+                <div class="row pt-4">
+                    <div class="col-3"></div>
+                    <div class="col-12 col-sm-12 col-lg-10 col-xl-8 col-xxl-6 d-flex justify-content-center">
+                        <div class="col-10 d-flex pb-2" style="z-index: 10">
+                            <h2 class="text-dark text-right fs-4" style="font-weight: 600"> NTT回線・PentaPrismaNetルーター<br>手配依頼フォーム </h2>
+                        </div>
+                    </div>
+                    <div class="col-3"></div>
+                </div>
+            </div>
+            <!-- フォーム部分 -->
+            <div class="row justify-content-center mt-md-5" style="background-color: #cdf0ee; padding-bottom: 10em">
+                <div class="col-12 col-sm-12 col-lg-10 col-xl-8 col-xxl-6" style="background-color: white; z-index: 1000">
+                    <form data-gas-form data-form="prisma" method="post" class="justify-content-center" id="form">
+                    <input type="text" name="_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+                        <!-- ーーーーーーー■工事の情報・請求先情報ーーーーーーー -->
+                        <div class="row justify-content-center mt-3 mt-md-5">
+                            <div class="col-12 mt-4 mb-5">
+                                <h4 class="ps-md-4">工事の情報・請求先情報</h4>
+                                <div class="border-bottom border-1 mt-md-4"></div>
+                            </div>
+                            <!-- 支店名 -->
+                            <div class="col-md-4"><label for="branch" class="col-form-label">支店名</label></div>
+                            <div class="col-md-5">
+                                <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                    <select class="form-select py-2" name="支店名" aria-label="Branch select" id="branch" required>
+                                        <option disabled selected>支店を選択…</option>
+                                        <option value="本社">本社</option>
+                                        <option value="札幌">札幌</option>
+                                        <option value="東北">東北</option>
+                                        <option value="北陸">北陸</option>
+                                        <option value="東京建築">東京建築</option>
+                                        <option value="東京土木">東京土木</option>
+                                        <option value="名古屋">名古屋</option>
+                                        <option value="大阪">大阪</option>
+                                        <option value="中国">中国</option>
+                                        <option value="四国">四国</option>
+                                        <option value="九州">九州</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2"></div>
+                            <!-- 建築／土木 -->
+                            <div class="col-md-4"><label for="建_土" class="col-form-label">建築／土木</label></div>
+                            <div class="col-md-5">
+                                <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                    <select class="form-select py-2" name="建_土" aria-label="method select" id="建_土">
+                                        <option disabled selected>建/土を選択…</option>
+                                        <option value="建築">建築</option>
+                                        <option value="土木">土木</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2"></div>
+                            <!-- 事務所名称 -->
+                            <div class="col-md-4">
+                                <label for="事務所名称" class="col-form-label">事務所名称<span style="
+                                                background-color: rgb(190, 0, 0);
+                                                color: white;
+                                                font-size: small;
+                                                font-weight: 600;
+                                                padding: 1px 5px;
+                                                margin-left: 30px;
+                                            ">必須</span></label>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                    <input type="text" name="事務所名称" class="form-control py-2" id="事務所名称" required>
+                                </div>
+                            </div>
+                            <!-- 工事番号または部門コード -->
+                            <div class="col-md-4 pb-md-4">
+                                <label for="site-code" class="col-form-label">費用負担：工事番号(11桁)<br>または、部門コード(4桁)<span style="
+                                                background-color: rgb(190, 0, 0);
+                                                color: white;
+                                                font-size: small;
+                                                font-weight: 600;
+                                                padding: 1px 5px;
+                                                margin-left: 30px;
+                                            ">必須</span></label>
+                            </div>
+                            <div class="col-md-7 pt-md-2">
+                                <div class="form" style="z-index: 10">
+                                    <input type="text" name="工事番号または部門コード" class="form-control py-2" id="site-code" required>
+                                    <p class="small">工事番号が発行されていない場合は仮の工事番号でも構いません。<br>※仮工事番号も発行前の場合はご相談ください。 </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row justify-content-center h-adr">
+                            <span class="p-country-name" style="display: none">Japan</span>
+                            <div class="col-md-4">
+                                <label for="postcode" class="col-form-label">郵便番号（ハイフンなし）</label>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                    <input type="text" name="郵便番号" class="form-control py-2 p-postal-code" id="postcode" maxlength="7" oninput="fetchAddress()" placeholder="1234567(ハイフンなし)">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="site-address" class="col-form-label">住所<span style="
+                                                background-color: rgb(190, 0, 0);
+                                                color: white;
+                                                font-size: small;
+                                                font-weight: 600;
+                                                padding: 1px 5px;
+                                                margin-left: 30px;
+                                            ">必須</span></label>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                    <input type="text" name="工事住所" class="form-control py-2 p-region p-locality p-street-address p-extended-address" id="site-address" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row justify-content-center">
+                            <div class="col-md-4"><label class="col-form-label">事務所の人数</label></div>
+                            <div class="col-md-7">
+                                <div class="form pb-4" style="z-index: 10">
+                                    <input type="text" name="事務所の人数" class="form-control py-2">
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <p class="col-form-label">工期予定</p>
+                            </div>
+                            <div class="col-md-1"><label for="construction-sDATE" class="col-form-label">開始</label></div>
+                            <div class="col-md-3">
+                                <div class="form pb-md-4">
+                                    <input type="month" class="form-control py-2" name="工期_始" id="construction-sDATE">
+                                </div>
+                            </div>
+                            <div class="col-md-1"><label for="construction-eDATE" class="col-form-label">～ 終了</label></div>
+                            <div class="col-md-3">
+                                <div class="form pb-4">
+                                    <input type="month" class="form-control py-2" name="工期_終" id="construction-eDATE">
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="genba-sDATE" class="col-form-label">ハウス設置完了／入居予定日</label>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="form pb-1 pb-md-4">
+                                    <input type="date" class="form-control py-2" name="ハウス設置完了_入居予定日" id="genba-sDATE">
+                                </div>
+                            </div>
+                            <div class="col-md-2"></div>
+
+                            <div class="col-md-4">
+                                <label for="electricity-sDATE" class="col-form-label">通電　完了予定日</label>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="form pb-1 pb-md-4">
+                                    <input type="date" class="form-control py-2" name="通電予定日" id="electricity-sDATE">
+                                </div>
+                            </div>
+                            <div class="col-md-2"></div>
+
+                            <div class="col-md-4">
+                                <label for="furniture-sDATE" class="col-form-label">備品・什器　搬入予定日</label>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="form pb-1 pb-md-4">
+                                    <input type="date" class="form-control py-2" name="備品搬入予定日" id="furniture-sDATE">
+                                </div>
+                            </div>
+                            <div class="col-md-2"></div>
+
+                            <div class="col-md-4">
+                                <label aria-label="JVかどうかの選択" class="col-form-label">工事種別</label>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                    <select class="form-select py-2" name="JVかどうか" aria-label="JVかどうかの選択" id="method">
+                                        <option disabled selected>工事種別を選択…</option>
+                                        <option id="tandoku">単独工事</option>
+                                        <option id="JV1">JVスポンサー</option>
+                                        <option id="JV2">JVサブ</option>
+                                        <option id="minyushu">未入手工事</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2"></div>
+
+                            <div class="col-md-4">
+                                <label aria-label="Basic radio toggle button group" class="col-form-label" for="事務所形態">事務所の形態</label>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="form pb-4" style="z-index: 10">
+                                    <select class="form-select py-2" id="事務所形態" name="事務所形態" aria-label="Basic radio toggle button group" onchange="office_typevalueChange(event)">
+                                        <option disabled selected>事務所の形態を選択…</option>
+                                        <option value="ハウス">ハウス</option>
+                                        <option value="既存建物">既存建物</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2"></div>
+                            <!-- 「ハウス」選択時追加質問（水色セクション） -->
+                            <div class="row col-11 mt-2 pt-4 pb-4" id="Box1" style="background-color: #ceedec; display:none;">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label aria-label="Basic radio toggle button group" class="col-form-label">建物は何階建てですか</label>
+                                    </div>
+                                    <div class="col-8 col-md-5">
+                                        <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                            <input type="text" name="［ハウス］建物は何階建てですか" class="form-control py-2">
+                                        </div>
+                                    </div>
+                                    <div class="col-4 col-md-2 col-form-label">
+                                        <p>階建て</p>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label aria-label="Basic radio toggle button group" class="col-form-label">事務所は何階ですか</label>
+                                    </div>
+                                    <div class="col-8 col-md-5">
+                                        <div class="form pb-4" style="z-index: 10">
+                                            <input type="text" name="［ハウス］事務所は何階ですか" class="form-control py-2">
+                                        </div>
+                                    </div>
+                                    <div class="col-4 col-md-2 col-form-label">
+                                        <p>階</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p> ハウスの設置位置がわかる資料（図面、写真、イラスト等）とレイアウト図をご添付ください。<br>
+                                        <span class="small mt-2">※複数のファイルを添付する場合、ファイルサイズが大きい場合はzipファイルに圧縮してください。<br>※最大<span class="js-max-mb">10</span>MBまで添付可能です。</span>
+                                    </p>
+                                </div>
+                                <label for="file" class="file_up mb-4 mt-2 d-block mx-auto" style="
+                                            background: #4ca7bb;
+                                            color: #fff;
+                                            cursor: pointer;
+                                            padding: 10px 0 10px 30px;
+                                            width: fit-content;
+                                        ">
+                                    <input type="file" name="clip-1" multiple class="d-block mx-auto" id="file" style="display: none">
+                                </label>
+                            </div>
+                            <!-- 「既存建物」選択時追加質問（水色セクション） -->
+                            <div class="row col-11 mt-2 pt-4 pb-4" id="Box2" style="background-color: #ceedec; display:none;">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label aria-label="Basic radio toggle button group" class="col-form-label">事務所は何階ですか</label>
+                                    </div>
+                                    <div class="col-8 col-md-5">
+                                        <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                            <input type="text" name="［既存建物］事務所は何階ですか" class="form-control py-2">
+                                        </div>
+                                    </div>
+                                    <div class="col-4 col-md-2 col-form-label">
+                                        <p>階</p>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label aria-label="Basic radio toggle button group" class="col-form-label">部屋番号</label>
+                                    </div>
+                                    <div class="col-8 col-md-5">
+                                        <div class="form pb-4" style="z-index: 10">
+                                            <input type="text" name="［既存建物］部屋番号" class="form-control py-2">
+                                        </div>
+                                    </div>
+                                    <div class="col-4 col-md-2 col-form-label">
+                                        <p>号室</p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <p> 可能であればレイアウト図をご添付ください。<br>
+                                        <span class="small mt-2">※複数のファイルを添付する場合、ファイルサイズが大きい場合はzipファイルに圧縮してください。<br>※最大<span class="js-max-mb">10</span>MBまで添付可能です。</span>
+                                    </p>
+                                </div>
+                                <label for="file" class="file_up mb-4 mt-2 d-block mx-auto" style="
+                                            background: #4ca7bb;
+                                            color: #fff;
+                                            cursor: pointer;
+                                            padding: 10px 0 10px 30px;
+                                            width: fit-content;
+                                        ">
+                                    <input type="file" name="clip-2" multiple class="d-block mx-auto my-1" id="file" style="display: none">
+                                </label>
+                            </div>
+                            <!-- ーーーーーーー■　担当者の情報　ーーーーーーー -->
+                            <div class="col-12 mt-5 mb-5">
+                                <h4 class="ps-md-4">担当者情報</h4>
+                                <p class="ps-md-4 pt-2" style="font-size: small">※入力したすべてのメールアドレス宛に確認メールが送信されます。</p>
+                                <div class="border-bottom border-1 mt-md-4"></div>
+                            </div>
+                            <!--担当者-->
+                            <div class="col-md-4">
+                                <label for="manager-name" class="col-form-label">担当者名<span style="
+                                                background-color: rgb(190, 0, 0);
+                                                color: white;
+                                                font-size: small;
+                                                font-weight: 600;
+                                                padding: 1px 5px;
+                                                margin-left: 80px;
+                                            ">必須</span></label>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                    <input type="text" name="担当者_氏名" class="form-control py-2" id="manager-name" autocomplete="name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="manager-email" class="col-form-label">メールアドレス<span style="
+                                                background-color: rgb(190, 0, 0);
+                                                color: white;
+                                                font-size: small;
+                                                font-weight: 600;
+                                                padding: 1px 5px;
+                                                margin-left: 30px;
+                                            ">必須</span></label>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                    <input type="email" name="email" class="form-control py-2" id="manager-email" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="manager-tel" class="col-form-label">電話番号<span style="
+                                                background-color: rgb(190, 0, 0);
+                                                color: white;
+                                                font-size: small;
+                                                font-weight: 600;
+                                                padding: 1px 5px;
+                                                margin-left: 80px;
+                                            ">必須</span></label>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="form pb-4" style="z-index: 10">
+                                    <input type="text" name="担当者_電話番号" class="form-control py-2" id="manager-tel" autocomplete="tel-national" required>
+                                </div>
+                            </div>
+                            <span class="col-11 border-bottom mb-4"></span>
+                            <!--所長-->
+                            <details>
+                                <summary>所長の情報</summary>
+                                <div class="row justify-content-center">
+                                    <div class="col-md-4">
+                                        <label for="boss-name" class="col-form-label">所長の氏名</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                            <input type="text" name="所長_氏名" class="form-control py-2" id="boss-name" autocomplete="name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="boss_email" class="col-form-label">メールアドレス</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                            <input type="email" name="email2" class="form-control py-2" id="boss_email">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4"><label for="boss_tel" class="col-form-label">電話番号</label></div>
+                                    <div class="col-md-7">
+                                        <div class="form pb-4" style="z-index: 10">
+                                            <input type="text" name="所長_電話番号" class="form-control py-2" id="boss_tel" autocomplete="tel-national">
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+                            <span class="col-11 border-bottom mb-4"></span>
+                            <!--支店担当者-->
+                            <details>
+                                <summary class="">支店担当者の情報</summary>
+                                <div class="row justify-content-center">
+                                    <div class="col-md-4">
+                                        <label for="branch-manager-name" class="col-form-label">支店担当者名</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                            <input type="text" name="支店担当者名" class="form-control py-2" id="branch-manager-name" autocomplete="name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="branch-manager-email" class="col-form-label">メールアドレス</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                            <input type="email" name="email3" class="form-control py-2" id="branch-manager-email">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="branch-manager-tel" class="col-form-label">電話番号</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="form pb-4" style="z-index: 10">
+                                            <input type="text" name="支店担当者_電話番号" class="form-control py-2" id="branch-manager-tel" autocomplete="tel-national">
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+                            <span class="col-11 border-bottom mb-4"></span>
+                            <!--担当者（副）-->
+                            <details>
+                                <summary>担当者（副）の情報</summary>
+                                <div class="row justify-content-center">
+                                    <div class="col-md-4">
+                                        <label for="personnel-name2" class="col-form-label">担当者名（副）</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                            <input type="text" name="担当者名（副）" class="form-control py-2" id="personnel-name2" autocomplete="name">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label for="personnel-email2" class="col-form-label">メールアドレス</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                            <input type="email" name="email4" class="form-control py-2" id="personnel-email2">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label for="personnel-tel2" class="col-form-label">電話番号</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="form pb-4" style="z-index: 10">
+                                            <input type="text" name="担当者（副）_電話番号" class="form-control py-2" id="personnel-tel2" autocomplete="tel-national">
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+                            <!-- ーーーーーーー■　NTT回線の手配依頼　ーーーーーーー -->
+                            <div class="row justify-content-center mt-md-5">
+                                <div class="col-12 mt-5 mb-4">
+                                    <h4 class="ps-md-4">NTT回線の手配依頼</h4>
+                                    <div class="border-bottom border-1 mt-4"></div>
+                                </div>
+                                <div class="col-md-11 mb-md-4">
+                                    <p class="indent">※NTT回線開通には申込みから1ヶ月以上かかる可能性がございます。<br>最短希望の場合は申込日の日付をご入力ください。</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="NTT手配希望" class="col-form-label">NTT手配希望</label>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="form pb-1" style="z-index: 10">
+                                        <select class="form-select py-2" name="NTT手配希望" aria-label="method select" id="NTT手配希望" onchange="nttOptionChange(event)">
+                                            <option disabled selected>選択…</option>
+                                            <option value="NTT手配必要">要</option>
+                                            <option value="NTT手配不要">不要</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-2"></div>
+                                <!--ーーーーーーー NTT手配_要　選択時 ーーーーーーー-->
+                                <div class="col-11 mt-2 pt-4 pb-5" style="background-color: #ceedec; display:none;" id="Box_blue_NTT">
+                                    <div class="row mb-2">
+                                        <div class="col-md-4">
+                                            <label for="NTT-sDATE" class="col-form-label">NTT回線　開通希望日</label>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="form pb-1 pb-md-4">
+                                                <input type="date" class="form-control py-2" name="NTT回線_開通希望日" id="NTT-sDATE">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2"></div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-md-4">
+                                            <label for="モバイルWi-Fi希望" class="col-form-label">NTT回線が開通するまでの<br>モバイルWi-Fiの希望</label>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="form pb-1" style="z-index: 10">
+                                                <select class="form-select py-2" name="モバイルWi-Fi希望" aria-label="method select" id="モバイルWi-Fi希望">
+                                                    <option disabled selected>選択…</option>
+                                                    <option value="モバイルWi-Fi必要">要</option>
+                                                    <option value="モバイルWi-Fi不要">不要</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <p class="small pt-1 pb-2">　※要→ICTサポートチームからモバイルWi-Fiをレンタルいたします。</p>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-md-4">
+                                            <label for="phonenumber" class="col-form-label">電話番号の希望</label>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                                <select class="form-select py-2" name="電話番号の希望" aria-label="method select" id="phonenumber" onchange="toggleWifiOptions()">
+                                                    <option disabled selected>選択…</option>
+                                                    <option value="電話番号のみ">必要（電話のみ利用）</option>
+                                                    <option value="電話・FAX両方">必要（電話・FAX両方利用）</option>
+                                                    <option value="不要（ネットのみ）">不要（ネットのみ）</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    
+                                    <div class="row mb-2">
+                                        <div class="col-md-5 mb-md-4">
+                                            <label class="col-form-label">ICTサポートチームでの<br>電話機レンタル</label>
+                                        </div>
+                                        <div class="row type mb-md-3 col-md-6">
+                                            <div class="my-2 col-5 col-md-3">
+                                                <input type="radio" class="form-check-input" name="電話機レンタル" id="rentalYes" value="電話機レンタル_必要" onclick="togglePhoneRental()">
+                                                <label class="form-check-label" for="rentalYes">要</label>
+                                            </div>
+                                            <div class="my-2 col-5 col-md-3">
+                                                <input type="radio" class="form-check-input" name="電話機レンタル" id="rentalNo" value="電話機レンタル_不要" onclick="togglePhoneRental()">
+                                                <label class="form-check-label" for="rentalNo">不要</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2"></div>
+                                    </div>
+                                    <div class="row mb-md-2">
+                                        <div class="col-md-5">
+                                            <label for="子機台数" class="col-form-label">親子電話（子機）</label>
+                                        </div>
+                                        <div class="col-8 col-md-2">
+                                            <div class="form" style="z-index: 10">
+                                                <input type="text" name="親子電話（子機）の台数" class="form-control py-2" id="子機台数" oninput="toggleInputs('子機台数')">
+                                            </div>
+                                        </div>
+                                        <div class="col-2 col-form-label">
+                                            <p>台</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="small">子機の台数は最大で4台となります。同時に通話できません。</p>
+                                    </div>
+                                    <div class="row mb-md-2">
+                                        <div class="col-md-5">
+                                            <label for="ビジネスフォン台数" class="col-form-label">ビジネスフォン</label>
+                                        </div>
+                                        <div class="col-8 col-md-2">
+                                            <div class="form" style="z-index: 10">
+                                                <input type="text" name="ビジネスフォンの台数" class="form-control py-2" id="ビジネスフォン台数" oninput="toggleInputs('ビジネスフォン台数')">
+                                            </div>
+                                        </div>
+                                        <div class="col-2 col-form-label">
+                                            <p>台</p>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-md-5"><label for="通話数" class="col-form-label">通話数</label></div>
+                                        <div class="col-8 col-md-2">
+                                            <div class="form" style="z-index: 10">
+                                                <input type="text" name="通話数" class="form-control py-2" id="通話数">
+                                            </div>
+                                        </div>
+                                        <div class="col-2 col-form-label">
+                                            <p>本</p>
+                                        </div>
+                                        <div class="col-md4"></div>
+                                    </div>
+                                    <div>
+                                        <p class="small">（例）通話数2本の場合：1台が通話中でも、もう1台で通話が可能です。</p>
+                                    </div>
+                                    <div class="mt-3">
+                                        <p class="small indent">※親子電話かビジネスフォンのいずれかをお選びください。<br>親子電話とビジネスフォンを同時にレンタルすることは出来ません。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- ーーーーーーー■　ネットワーク機器類の手配依頼　ーーーーーーー -->
+                            <div class="col-12 mt-5 mb-4">
+                                <h4 class="ps-md-4">ネットワーク機器の手配依頼　</h4>
+                                <div class="border-bottom border-1 mt-4"></div>
+                            </div>
+                            <p class="col-md-11 mb-5 indent">※下記の機器・デバイスについてもICTサポートチームが代理申請可能です。<br>それぞれの機器を2台以上申し込みの際は、備考・メッセージ欄にご入力ください。</p>
+                            <!-- PentaPrismaルーター -->
+                            <div class="py-4 ps-md-5" style="background-color: #f2fcfa; width: 100%">
+                                <div class="my-4 col-md-11">
+                                    <h5 class="line-left">PentaPrismaNetルーター</h5>
+                                    <p> 申請締日とルーター着予定日<br> 申請締日の【4営業日以降】にルーターが届きます。<br>
+                                        <span style="
+                                                    color: red;
+                                                    font-weight: 600;
+                                                    text-decoration: underline;
+                                                    font-size: 1.1rem;
+                                                ">毎週月曜日の17時までに</span>申請書を提出する必要があります。<br>
+                                        <span style="color: red">（月曜日が祝日の場合は前週の金曜日）</span><br>
+                                    </p>
+                                    <p>※1　PentaPrismaNetルーターの申請はICTサポートチームにて行います。<br>※2　ペンタテクノサービス様（栃木県那須）からの出荷となります。</p>
+                                    <div class="resizeimage">
+                                        <img src="images/table-01.png" alt="申込スケジュール表" width="100%" height="auto">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label for="PentaPrismaNet" class="col-form-label">PentaPrismaNetルーター</label>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="form pb-md-2" style="z-index: 10">
+                                            <select class="form-select py-2" id="PentaPrismaNet" name="PentaPrismaNetルーターの希望" aria-label="method select" onchange="toggleAccountCode()">
+                                                <option disabled selected>選択…</option>
+                                                <option value="PentaPrismaNetルーター_必要">要</option>
+                                                <option value="PentaPrismaNetルーター_不要">不要</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-0 col-md-2"></div>
+                                    <div class="col-11 py-2">
+                                        <p class="small"> 　PentaPrismaNetルーター依頼の際に工事番号と勘定科目コードが必須となります。 </p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="勘定科目コード" class="col-form-label">勘定科目コード(7桁)<span style="
+                                                        background-color: rgb(190, 0, 0);
+                                                        color: white;
+                                                        font-size: small;
+                                                        font-weight: 600;
+                                                        padding: 1px 5px;
+                                                        margin-left: 30px;
+                                                    ">必須</span></label>
+                                    </div>
+
+                                    <div class="col-md-7 pb-2">
+                                        <div class="form">
+                                            <select class="form-select py-2" id="勘定科目コード" name="勘定科目コード" aria-label="method select" onchange="toggleAccountCode() , toggleCode()" required>
+                                                <option disabled selected>選択…</option>
+                                                <option value="1175230 未工支・経費・通信交通費"> 1175230 未工支・経費・通信交通費 </option>
+                                                <option value="1265230 工仮・経費・通信交通費"> 1265230 工仮・経費・通信交通費 </option>
+                                                <option value="1395230 未入手・経費・通信交通費"> 1395230 未入手・経費・通信交通費 </option>
+                                                <option value="5120081 営業費・通信費">5120081 営業費・通信費</option>
+                                                <option value="その他">その他</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-1"></div> -->
+                                    <div class="col-md-4"></div>
+                                    <div class="col-md-7">
+                                        <div class="form">
+                                            <input type="text" class="form-control py-2" name="勘定科目コード（その他）" id="勘定科目コード（その他）" placeholder="その他の入力" disabled>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-1"></div> -->
+                                    <div class="col-md-4 pb-md-4"></div>
+                                    <div class="col-md-7 pb-md-4">
+                                        <p class="small">※PentaPrismaNetルーター利用料金の振替に必要となります。</p>
+                                    </div>
+                                    <!-- <div class="col-1"></div> -->
+                                </div>
+                            </div>
+                            <!-- PentaPrismaワイヤレス -->
+                            <!-- <div class="py-4 ps-md-5" style="background-color: white; width: 100%;">
+                                    <div class=" my-4 col-md-11">
+                                    <h5 class="line-left">PentaPrismaNetWireless</h5>
+                                    </div>
+
+                                    <div class="row">
+                                    <div class="col-md-4"><label for="PentaPrismaNetWireless" class="col-form-label">PentaPrismaNetWirelessルーター</label></div>
+                                    <div class="col-md-5">
+                                    <div class="form pb-md-2" style="z-index: 10">
+                                        <select class="form-select py-2" id="PentaPrismaNetWireless" name="PentaPrismaNetWirelessルーターの希望" aria-label="method select" onchange="toggleAccountCode2()">
+                                        <option disabled selected>選択…</option>
+                                        <option value="PentaPrismaNetWirelessWirelessルーター_必要">要</option>
+                                        <option value="PentaPrismaNetWirelessWirelessルーター_不要">不要</option>
+                                        </select>
+                                    </div>
+                                    </div>
+                                    <div class="col-0 col-md-2"></div>
+
+                                    <div class="col-11 py-2"><p class="small">　PentaPrismaNetWirelessルーター依頼の際に工事番号と勘定科目コードが必須となります。</p></div>
+
+                                    <div class="col-md-4"><label for="勘定科目コード_ワイヤレス" class="col-form-label">勘定科目コード(7桁)<span style="background-color: rgb(190, 0, 0); color: white; font-size: small; font-weight: 600; padding: 1px 5px; margin-left: 30px;">必須</span></label></div>
+                                    <div class="col-md-7 pb-2">
+                                    <div class="form">
+                                        <select class="form-select py-2" id="勘定科目コード_ワイヤレス" name="勘定科目コード_ワイヤレス" aria-label="method select" onchange="toggleAccountCode2() , toggleCode2()">
+                                        <option disabled selected>選択…</option>
+                                        <option value="1175230 未工支・経費・通信交通費">1175230 未工支・経費・通信交通費</option>
+                                        <option value="1265230 工仮・経費・通信交通費">1265230 工仮・経費・通信交通費</option>
+                                        <option value="1395230 未入手・経費・通信交通費">1395230 未入手・経費・通信交通費</option>
+                                        <option value="5120081 営業費・通信費">5120081 営業費・通信費</option>
+                                        <option value="その他">その他</option>
+                                        </select>
+                                    </div>
+                                    </div>
+
+                                    <div class="col-md-4"></div>
+                                    <div class="col-md-7">
+                                        <div class="form">
+                                        <input type="text" class="form-control py-2" name="勘定科目コード（その他）_ワイヤレス" id="勘定科目コード（その他）_ワイヤレス" placeholder="その他の入力" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 pb-md-4"></div>
+                                    <div class="col-md-7 pb-md-4">
+                                    <p class="small">※PentaPrismaNetWirelessルーター利用料金の振替に必要となります。</p></div>
+                                    </div>
+                                </div> -->
+                            <!-- モバイルWi-Fi -->
+                            <div class="py-4 ps-md-5" style="background-color: #fff; width: 100%">
+                                <div class="row">
+                                    <h5 class="line-left">モバイルWi-Fi　【docomo home5G HR】</h5>
+                                    <p> ・通信SIM月額＋本体代　13,000円／月額<br> 
+                                        ・事務手数料　4,000円／1回<br>
+                                        ・送料<br>
+                                        　利用可能データ量：無制限<span class="small">　※</span><br>
+                                        <span class="small">　※ご利用が集中している時間帯に特定エリアで通信が遅くなることがあります。<br> 
+                                            　また当日を含む直近３日間のデータ利用料が時に多いお客様はそれ以外のお客様と比べて通信が遅くなることがあります。</span><br>
+                                        <br>
+                                        <a style="display: inline" href="https://www.docomo.ne.jp/area/servicearea/?rgcd=03&cmcd=5G&scale=128000&lat=35.673187&lot=139.653237" target="_blank" rel="noopener">こちら</a>からdocomo回線の通信エリアMAPを検索できますのでご参照ください。
+                                    </p>
+                                    <div class="col-md-4">
+                                        <label for="mobileWi-Fi" class="col-form-label">モバイルWi-Fi</label>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                            <select class="form-select py-2" id="mobileWi-Fi" name="モバイルWi-Fiの希望" aria-label="method select" onchange="toggleDateInput()">
+                                                <option disabled selected>選択…</option>
+                                                <option value="モバイルWi-Fi_必要">要</option>
+                                                <option value="モバイルWi-Fi_不要">不要</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2"></div>
+
+                                    <div class="col-md-4">
+                                        <label for="mobileWi-Fi-sDATE" class="col-form-label">モバイルWi-Fi　希望日</label>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="form">
+                                            <input type="date" class="form-control py-2" name="モバイルWi-Fi_希望日" id="mobileWi-Fi-sDATE">
+                                        </div>
+                                    </div>
+                                    <div class="col-0 col-md-2"></div>
+                                </div>
+                            </div>
+                            <!-- ICT機器類の手配依頼 -->
+                            <div class="col-12 mt-5 mb-4">
+                                <h4 class="ps-md-4 mt-md-3">ICT機器類の手配依頼</h4>
+                                <div class="border-bottom border-1 mt-4"></div>
+                            </div>
+                            <p class="col-md-11 mb-5 indent">※下記の機器・デバイスについてもICTサポートチームが代理申請可能です。<br>それぞれの機器を2台以上申し込みの際は、備考・メッセージ欄にご入力ください。</p>
+                            <!-- 複合機 -->
+                            <div class="justify-content-center px-md-0 px-2 pt-5 pb-4 ps-md-5" style="background-color: #f2fcfa; width: 100%">
+                                <h5 class="line-left">複合機</h5>
+                                <div class="row my-4 col-md-11">
+                                    <div class="col-md-4"><label for="fukugouki" class="col-form-label">複合機</label></div>
+                                    <div class="col-md-5">
+                                        <div class="form" style="z-index: 10">
+                                            <select class="form-select py-2" id="fukugouki" name="複合機の希望" aria-label="method select" onchange="fukugoukiValueChange(event)">
+                                                <option disabled selected>選択…</option>
+                                                <option value="複合機不要">不要</option>
+                                                <option value="FUJIFILM" id="FUJIFILM">FUJIFILM</option>
+                                                <!-- <option value="RICOH" id="RICOH">RICOH</option> -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2"></div>
+                                    
+                                    <div class="d-flex justify-content-center col-12 col-md-7 mx-auto" style="z-index: 10; position: relative">
+                                        <!-- <a href="pdf/RICOH（五洋）.pdf" target="_blank" rel="noopener" style="display: block;" class="d-block mx-auto button">複合機の価格表はこちら</a> -->
+                                        <a href="pdf/複合機価格表（富士フイルム）.pdf" target="_blank" rel="noopener" style="display: block" class="d-block mx-auto button">複合機の価格表はこちら</a>
+                                    </div>
+                                    <!-- <p class="small col-md-11">※FUJIFILMを選択すると本社契約のものをICTサポートチームが代理申請<br>
+                                            RICOHを選択するとICTサポート支援チームからのレンタルとなります。</p> -->
+                                    <p class="small col-md-11">※FUJIFILMを選択すると本社契約のものをICTサポートチームが代理申請いたします。</p>
+                                </div>
+                                <!--ーーーーーーー 複合機（FUJIFILM・RICOH）選択時追加質問（水色セクション） ーーーーーーー-->
+                                <div class="justify-content-center col-11 mt-2 pt-4 px-3 pb-3 mx-md-0 mx-auto" style="background-color: #ceedec; display:none" id="Box_blue">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label for="搬入希望日" class="col-form-label">搬入希望日</label>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="form pb-1 pb-md-4">
+                                                <input type="date" class="form-control py-2" name="搬入希望日" id="搬入希望日">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2"></div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-4"><label for="搬入希望時間">搬入希望時間</label></div>
+                                        <div class="col-md-5">
+                                            <div class="form pb-4" style="z-index: 10">
+                                                <select class="form-select py-2" name="搬入希望時間" aria-label="method select" id="搬入希望時間">
+                                                    <option disabled selected>選択…</option>
+                                                    <option value="午前">午前</option>
+                                                    <option value="午後">午後</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2"></div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-md-4 my-md-2">
+                                            <label>搬入時駐車場</label>
+                                        </div>
+                                        <div class="col-5 col-md-2 my-2">
+                                            <input type="radio" class="form-check-input" name="駐車場の有無" id="parking1" value="駐車場あり">
+                                            <label class="form-check-label" for="parking1">有</label>
+                                        </div>
+                                        <div class="col-5 col-md-2 my-2">
+                                            <input type="radio" class="form-check-input" name="駐車場の有無" id="parking2" value="駐車場なし">
+                                            <label class="form-check-label" for="parking2">無</label>
+                                        </div>
+                                        <div class="col-2 my-2"></div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-md-4 my-md-2">
+                                            <label>エレベーター</label>
+                                        </div>
+                                        <div class="col-5 col-md-2 my-2">
+                                            <input type="radio" class="form-check-input" name="エレベーターの有無" id="elev1" value="エレベーターあり">
+                                            <label class="form-check-label" for="elev1">有</label>
+                                        </div>
+                                        <div class="col-5 col-md-2 my-2">
+                                            <input type="radio" class="form-check-input" name="エレベーターの有無" id="elev2" value="エレベーターなし">
+                                            <label class="form-check-label" for="elev2">無</label>
+                                        </div>
+                                        <div class="col-2 my-2"></div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-md-4 my-md-2">
+                                            <label>階段作業</label>
+                                        </div>
+                                        <div class="col-5 col-md-2 my-2">
+                                            <input type="radio" class="form-check-input" name="階段作業の有無" id="stair1" value="階段作業あり">
+                                            <label class="form-check-label" for="stair1">有</label>
+                                        </div>
+                                        <div class="col-5 col-md-2 my-2">
+                                            <input type="radio" class="form-check-input" name="階段作業の有無" id="stair2" value="階段作業なし">
+                                            <label class="form-check-label" for="stair2">無</label>
+                                        </div>
+                                        <div class="col-2 my-2"></div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-md-4 my-md-2">
+                                            <label>ヘルメット・長袖の着用指定</label>
+                                        </div>
+                                        <div class="col-5 col-md-2 my-2">
+                                            <input type="radio" class="form-check-input" name="服装指定の有無" id="helmet1" value="ヘルメット・長袖着用指定あり">
+                                            <label class="form-check-label" for="helmet1">有</label>
+                                        </div>
+                                        <div class="col-5 col-md-2 my-2">
+                                            <input type="radio" class="form-check-input" name="服装指定の有無" id="helmet2" value="ヘルメット・長袖着用指定なし">
+                                            <label class="form-check-label" for="helmet2">無</label>
+                                        </div>
+                                        <div class="col-md-2 my-2"></div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-4 my-md-2">
+                                            <label for="階段幅">階段幅はどの程度ですか</label>
+                                        </div>
+                                        <div class="col-8 col-md-5 my-2">
+                                            <input type="text" name="階段幅" class="form-control" id="階段幅">
+                                        </div>
+                                        <div class="col-4 col-md-1 my-2 col-form-label">
+                                            <p>cm</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-11"></div>
+                            </div>
+                            <!-- コネクトミニ -->
+                            <div class="justify-content-center px-md-0 px-2 py-4 ps-md-5" style="background-color: white; width: 100%">
+                                <div class="col-md-4 mt-4">
+                                    <h5 class="line-left">コネクトミニ</h5>
+                                </div>
+                                <div class="col-md-12 ms-md-5">
+                                    <p>フォーム準備中　お手数ですが最下部の備考・メッセージ欄に希望する旨をご入力ください。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ーーーーーーー■五洋以外の業者ーーーーーーー -->
+                        <div class="row justify-content-center mt-md-5 pt-1 mb-4">
+                            <div class="mt-5 mb-4">
+                                <h4 class="ps-md-4">五洋建設様以外の業者が入る場合は、以下の項目にご回答ください。</h4>
+                                <div class="border-bottom border-1 mt-4"></div>
+                            </div>
+                            <div class="col-md-4 mt-4 pb-3">
+                                <label for="五洋以外の業者" class="col-form-label">五洋建設様以外の業者が入りますか</label>
+                            </div>
+                            <div class="col-md-5 mt-md-4 pb-3">
+                                <select class="form-select py-2" id="五洋以外の業者" name="五洋以外の業者" aria-label=" select" onchange="vendorOptionChange(event)">
+                                    <option disabled selected>選択…</option>
+                                    <option value="五洋以外の業者が入る">入る</option>
+                                    <option value="五洋以外の業者が入らない">入らない</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 mt-md-4 pb-3"></div>
+
+                            <!-- 「入る」選択時、追加質問（水色セクション） -->
+                            <div class="row col-11 mt-2 pt-4 pb-4" id="Box3" style="background-color: #ceedec; display:none;">
+                                <div class="row">
+                                    <div class="col-md-4 my-md-2">
+                                        <label for="業者の種類">業者の種類<br>（JV・管理・設計など）</label>
+                                    </div>
+                                    <div class="col-md-5 my-md-2">
+                                        <input type="text" name="業者の種類" class="form-control" id="業者の種類">
+                                    </div>
+                                    <div class="col-md-2 my-2 col-form-label"></div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4 my-md-3">
+                                        <label>他社のルーター持込有無</label>
+                                    </div>
+                                    <div class="col-5 col-md-2 my-md-3">
+                                        <input type="radio" class="form-check-input" name="他社ルーター持込" id="他社ルーター有" value="他社ルーター持込あり">
+                                        <label class="form-check-label" for="他社ルーター有">有</label>
+                                    </div>
+                                    <div class="col-5 col-md-2 my-md-3">
+                                        <input type="radio" class="form-check-input" name="他社ルーター持込" id="他社ルーター無" value="他社ルーター持込なし">
+                                        <label class="form-check-label" for="他社ルーター無">無</label>
+                                    </div>
+                                    <div class="col-md-3 my-3"></div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4 my-md-3 pb-2">
+                                        <label>複合機の共有の有無</label>
+                                    </div>
+                                    <div class="col-5 col-md-2 my-md-3 pb-2">
+                                        <input type="radio" class="form-check-input" name="複合機の共有の有無" id="複合機共有あり" value="複合機の共有あり">
+                                        <label class="form-check-label" for="複合機共有あり">有</label>
+                                    </div>
+                                    <div class="col-5 col-md-2 my-md-3 pb-2">
+                                        <input type="radio" class="form-check-input" name="複合機の共有の有無" id="複合機共有なし" value="複合機の共有なし">
+                                        <label class="form-check-label" for="複合機共有なし">無</label>
+                                    </div>
+                                    <div class="col-md-3 my-3 pb-2"></div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4 pb-md-4 mt-md-1">
+                                        <label for="エンジニア訪問要否" class="col-form-label">設置設定・LAN敷設の<br>エンジニア訪問要否</label>
+                                    </div>
+                                    <div class="col-md-5 pt-md-2 mt-md-1">
+                                        <select class="form-select py-2" id="エンジニア訪問要否" name="エンジニア訪問要否" aria-label=" select">
+                                            <option disabled selected>選択…</option>
+                                            <option value="エンジニア_必要">要</option>
+                                            <option value="エンジニア_不要">不要</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2 mt-md-4"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- ーーーーーーー■備考・メッセージーーーーーーー -->
+                        <div class="row justify-content-center mt-3">
+                            <div class="row justify-content-center mt-md-5">
+                                <h4 class="ps-md-4">備考</h4>
+                                <div class="border-bottom border-1 mt-3 mb-4"></div>
+                                <p class="small mb-md-5 col-md-11">施設内（学校や工場など）を借りる場合は備考・メッセージにご入力ください。<br> 構内の立ち入りや作業に申請等が必要な場合は事前に申請内容についてご教示ください。</p>
+                                <div class="col-md-3">
+                                    <label class="col-form-label">備考・メッセージ</label>
+                                </div>
+                                <div class="col-md-8 d-block">
+                                    <div class="form-floating pb-3" style="z-index: 10">
+                                        <textarea name="備考_メッセージ" placeholder="備考・メッセージがありましたらご入力ください。" id="floatingTextarea2" style="width: 100%; height: 200px; border: 1px solid #ced4da; border-radius: 0.25rem;"></textarea>
+                                    </div>
+                                </div>
+                                <p class="small mt-md-5 col-md-11 indent">※お問い合わせの際にお預かりした個人情報は、 お問い合わせへの対応以外の目的には使用いたしません。
+                                <br>法令に基づく場合を除き、ご本人の同意なく第三者へ提供することはありません。</p>
+                            </div>
+                            <div class="col-10 mx-auto d-block">
+                                <div class="form-floating pb-3" style="z-index: 10; font-size: smaller"></div>
+                            </div>
+                            <div class="py-5 d-flex justify-content-center col-12 col-md-7" style="z-index: 10; position: relative">
+                                <button class="button" type="submit">内容を確認</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- TODO:JSを更新したらここも更新 -->
+    <script src="js/form-PrismaAccess.js?v=20260724"></script>
+    <script src="js/gas-config.js"></script>
+    <script src="js/gas-form.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+
+</html>

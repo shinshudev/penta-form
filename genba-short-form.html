@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja" style="scroll-behavior: smooth; overflow-x: hidden">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="cache-control" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <!-- about this page -->
+    <title>五洋建設　ICTサポートチーム　回線手配依頼フォーム（簡易版）</title>
+    <meta name="description" content="㈱信州開発　五洋建設　ICTサポートチーム　回線手配依頼フォーム" />
+    <meta name="keywords" content="信州開発, 五洋建設, 現場NW支援チーム, ICTサポートチーム, 現場, ネットワーク, 支援, 依頼" />
+    <!-- CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="stylesheet" href="./css/vc-toggle-switch.css" />
+    <!-- TODO:CSSを更新したらここも更新 -->
+    <link rel="stylesheet" href="../css/clipmail.css?v=20260703"><!--clipmail用CSS-->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- JAPANESE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi&family=M+PLUS+Rounded+1c&display=swap" rel="stylesheet" />
+    <!-- ALPHABET Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&family=Montserrat&display=swap" rel="stylesheet" />
+    <!-- 郵便番号自動入力 -->
+    <script src="https://yubinbango.github.io/yubinbango/yubinbango.js" charset="UTF-8"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VDZLBHTBJ8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        
+        gtag('config', 'G-VDZLBHTBJ8');
+    </script>
+</head>
+
+<body class="m-0 p-0" style="font-family: 'M PLUS Rounded 1c'">
+    <!-- contact -->
+    <div class="mb-0" id="contact" style="position: relative;">
+        <div class="row justify-content-center" style="background-color: #cdf0ee; height: 10vh"></div>
+        <!-- <div class="row justify-content-center" style="background-color: #cdf0ee">
+    </div> -->
+        <!-- タイトル -->
+        <div class="col-12 justify-content-center py-3" style="background-color: #cdf0ee; background-image: url(images/wave_art.png); background-size:contain; background-repeat: no-repeat; background-position: center;">
+            <div class="row">
+                <div class="col-3"></div>
+                <div class="col-6 d-md-flex py-4 px-5 mx-2" style="width: fit-content; background-color:white; border-radius: 50px; align-items: center;">
+                    <h2 class="text-dark mb-0 fs-5 d-inline mt-2 fw-bold">五洋建設ICTサポートチーム</h2>
+                    <img src="images/shinshu_logo.png" alt="信州開発" style="width: 130px; height: auto;" class="ps-3 col-6 col-md-3 float-end">
+                </div>
+                <div class="col-md-3"></div>
+            </div>
+            <div class="row pt-4">
+                <div class="col-3"></div>
+                <div class="col-12 col-sm-12 col-lg-10 col-xl-8 col-xxl-6 d-flex justify-content-center">
+                    <div class="col-10 d-flex pb-2 " style="z-index: 10;">
+                        <h2 class="text-dark text-right fs-4" style="font-weight: 600;">NTT回線・PentaPrismaNetルーター<br>手配依頼フォーム<span style="font-size: 0.8rem;">（簡易版）</span></h2>
+                    </div>
+                </div>
+                <div class="col-3"></div>
+            </div>
+        </div>
+        <!-- フォーム部分 -->
+        <div class="row justify-content-center" style="background-color: #cdf0ee; padding-bottom: 10em;">
+            <div class="col-11 col-sm-12 col-lg-10 col-xl-7 justify-content-center" style="background-color:white; z-index: 1000;">
+                <form data-gas-form data-form="short" method="post" class="justify-content-center">
+                    <input type="text" name="_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+                    <div class="row justify-content-center mt-3 mt-md-5">
+
+                        <div class="col-md-4"><label for="branch" class="col-form-label">支店名</label></div>
+                        <div class="col-md-5">
+                            <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                <select class="form-select py-2" name="支店名" aria-label="Branch select" id="branch" required>
+                                    <option disabled selected>支店を選択…</option>
+                                    <option value="本社">本社</option>
+                                    <option value="札幌">札幌</option>
+                                    <option value="東北">東北</option>
+                                    <option value="北陸">北陸</option>
+                                    <option value="東京建築">東京建築</option>
+                                    <option value="東京土木">東京土木</option>
+                                    <option value="名古屋">名古屋</option>
+                                    <option value="大阪">大阪</option>
+                                    <option value="中国">中国</option>
+                                    <option value="四国">四国</option>
+                                    <option value="九州">九州</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2"></div>
+
+                        <div class="col-md-4"><label for="建_土" class="col-form-label">建築／土木</label></div>
+                        <div class="col-md-5">
+                            <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                <select class="form-select py-2" name="建_土" aria-label="method select" id="建_土">
+                                    <option disabled selected>建/土を選択…</option>
+                                    <option value="建築">建築</option>
+                                    <option value="土木">土木</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2"></div>
+
+                        <div class="col-md-4"><label for="工事名" class="col-form-label">工事名<span style="background-color: rgb(190, 0, 0); color: white; font-size: small; font-weight: 600; padding: 1px 5px; margin-left: 30px;">必須</span></label></div>
+                        <div class="col-md-7">
+                            <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                <input type="text" name="工事名" class="form-control py-2" id="工事名" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-center h-adr">
+                        <span class="p-country-name" style="display:none;">Japan</span>
+                        <div class="col-md-4"><label for="postcode" class="col-form-label">郵便番号（ハイフンなし）</label></div>
+                        <div class="col-md-7">
+                            <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                <input type="text" name="郵便番号" class="form-control py-2 p-postal-code" id="postcode" maxlength="7" oninput="fetchAddress()" placeholder="1234567(ハイフンなし)">
+                            </div>
+                        </div>
+
+                        <div class="col-md-4"><label for="site-address" class="col-form-label">住所<span style="background-color: rgb(190, 0, 0); color: white; font-size: small; font-weight: 600; padding: 1px 5px; margin-left: 30px;">必須</span></label></div>
+                        <div class="col-md-7">
+                            <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                <input type="text" name="工事住所" class="form-control py-2 p-region p-locality p-street-address p-extended-address" id="site-address" required>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 担当者 -->
+                    <div class="row justify-content-center">
+                        <div class="col-md-4"><label for="manager-name" class="col-form-label">担当者名<span style="background-color: rgb(190, 0, 0); color: white; font-size: small; font-weight: 600; padding: 1px 5px; margin-left: 80px;">必須</span></label></div>
+                        <div class="col-md-7">
+                            <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                <input type="text" name="担当者_氏名" class="form-control py-2" id="manager-name" autocomplete="name" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4"><label for="manager-email" class="col-form-label">メールアドレス<span style="background-color: rgb(190, 0, 0); color: white; font-size: small; font-weight: 600; padding: 1px 5px; margin-left: 30px;">必須</span></label></div>
+                        <div class="col-md-7">
+                            <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                <input type="email" name="email" class="form-control py-2" id="manager-email" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4"><label for="manager-tel" class="col-form-label">電話番号<span style="background-color: rgb(190, 0, 0); color: white; font-size: small; font-weight: 600; padding: 1px 5px; margin-left: 80px;">必須</span></label></div>
+                        <div class="col-md-7">
+                            <div class="form pb-4" style="z-index: 10">
+                                <input type="text" name="担当者_電話番号" class="form-control py-2" id="manager-tel" autocomplete="tel-national" required>
+                            </div>
+                        </div>
+                        <!-- 支店担当者 -->
+                        <div class="col-md-4"><label for="branch-manager-name" class="col-form-label">支店担当者名</label></div>
+                        <div class="col-md-7">
+                            <div class="form pb-1 pb-md-4" style="z-index: 10">
+                                <input type="text" name="支店担当者名" class="form-control py-2" id="branch-manager-name" autocomplete="name">
+                            </div>
+                        </div>
+
+                        <div class="col-md-4"><label for="branch-manager-email" class="col-form-label">支店担当者メールアドレス</label></div>
+                        <div class="col-md-7">
+                            <div class="form pb-1" style="z-index: 10">
+                                <input type="email" name="email2" class="form-control py-2" id="branch-manager-email">
+                                <p class="pt-1" style="font-size: small;">※支店担当者様にも確認メールが送信されます。</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4"><label for="branch-manager-tel" class="col-form-label">支店担当者電話番号</label></div>
+                        <div class="col-md-7">
+                            <div class="form pb-4" style="z-index: 10">
+                                <input type="text" name="支店担当者_電話番号" class="form-control py-2" id="branch-manager-tel" autocomplete="tel-national">
+                            </div>
+                        </div>
+                        <!-- 備考 -->
+                        <div class="col-md-4"><label class="col-form-label">備考・メッセージ</label></div>
+                        <div class="col-md-7">
+                            <div class="form-floating pb-3" style="z-index: 10">
+                                <textarea name="備考_メッセージ" placeholder="備考・メッセージがありましたらご入力ください。" id="floatingTextarea2" style="width: 100%; height: 100px; border: 1px solid #ced4da; border-radius: 0.25rem;"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4"><label class="col-form-label">添付資料</label></div>
+                        <div class="col-md-7"></div>
+                        <p class="col-md-11">
+                            <span class="small mt-2">※複数のファイルを添付する場合、ファイルサイズが大きい場合はzipフォルダに圧縮してください。</span><br>
+                            <span class="small">※最大<span class="js-max-mb">7</span>MBまで添付可能です。</span><br>
+                            <span class="small">※添付エラーが発生する場合は、お手数ですが、申し込み完了後に担当者から送られるメールへ直接ご送付ください。</span>
+                        </p>
+                        <label for="file" class="file_up mb-4 mt-2 d-block mx-auto" style="background: #00acc3; color: #fff; cursor: pointer; padding: 10px 0 10px 30px; width: fit-content;">
+                            <input type="file" name="clip-1" multiple class="d-block mx-auto" id="file" style="display: none;" size="40">
+                        </label>
+
+                        <div class="col-md-12 justify-content-center d-flex">
+                            <p class="small mt-md-5 col-md-11 indent">※お問い合わせの際にお預かりした個人情報は、お問い合わせへの対応以外の目的には使用いたしません。
+                            <br>法令に基づく場合を除き、ご本人の同意なく第三者へ提供することはありません。</p>
+                        </div>
+                        <div class="pb-5 d-flex justify-content-center col-12 col-md-7" style="z-index: 10; position: relative;">
+                            <button class="button" type="submit">内容を確認</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/gas-config.js"></script>
+    <script src="js/gas-form.js"></script>
+</body>
+
+</html>
