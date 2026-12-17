@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="./css/css.css">
     <link rel="stylesheet" href="./css/vc-toggle-switch.css">
     <!-- TODO:CSSを更新したらここも更新 -->
-    <link rel="stylesheet" href="css/clipmail.css?v=20261217"><!--clipmail用CSS-->
+    <link rel="stylesheet" href="css/clipmail.css?v=20261218"><!--clipmail用CSS-->
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,13 +334,12 @@
                                 <div class="col-11 mt-md-4 mb-md-5">
                                     <h4 class="mb-4 mt-5">工事の情報・レンタル依頼をするカメラ</h4>
                                     <div class="border-bottom border-1 mb-4"></div>
-                                    <p class="indent">※すべての項目が<span style="color: red;">入力必須</span>となっております。漏れのないようご入力ください。</p>
                                 </div>
                                 <!-- 支店名 -->
-                                <div class="col-md-4"><label for="branch" class="col-form-label">支店名</label></div>
+                                <div class="col-md-4"><label for="branch" class="col-form-label">支店名<span class="req-badge">必須</span></label></div>
                                 <div class="col-md-5">
                                     <div class="form pb-1 pb-md-4" style="z-index: 10">
-                                        <select class="form-select py-2" name="支店名" aria-label="Branch select" id="branch">
+                                        <select class="form-select py-2" name="支店名" aria-label="Branch select" id="branch" required>
                                             <option disabled selected>支店を選択…</option>
                                             <option value="本社">本社</option>
                                             <option value="札幌">札幌</option>
@@ -358,10 +357,10 @@
                                 </div>
                                 <div class="col-md-2"></div>
                                 <!-- 建築／土木 -->
-                                <div class="col-md-4"><label for="method" class="col-form-label">建築／土木</label></div>
+                                <div class="col-md-4"><label for="method" class="col-form-label">建築／土木<span class="req-badge">必須</span></label></div>
                                 <div class="col-md-5">
                                     <div class="form pb-1 pb-md-4" style="z-index: 10">
-                                        <select class="form-select py-2" name="建_土" aria-label="method select" id="method">
+                                        <select class="form-select py-2" name="建_土" aria-label="method select" id="method" required>
                                             <option disabled selected>建/土を選択…</option>
                                             <option value="建築">建築</option>
                                             <option value="土木">土木</option>
@@ -370,7 +369,7 @@
                                 </div>
                                 <div class="col-md-2"></div>
                                 <!-- 工事名 -->
-                                <div class="col-md-4"><label for="site-name" class="col-form-label">工事名</label></div>
+                                <div class="col-md-4"><label for="site-name" class="col-form-label">工事名<span class="req-badge">必須</span></label></div>
                                 <div class="col-md-7">
                                     <div class="form pb-1 pb-md-4" style="z-index: 10">
                                         <input type="text" name="工事名" class="form-control py-2" id="site-name" required>
@@ -380,14 +379,14 @@
                             <!-- 郵便番号 -->
                             <div class="row justify-content-center h-adr">
                                 <span class="p-country-name" style="display:none;">Japan</span>
-                                <div class="col-md-4"><label for="postcode" class="col-form-label">送付先郵便番号</label></div>
+                                <div class="col-md-4"><label for="postcode" class="col-form-label">送付先郵便番号<span class="req-badge">必須</span></label></div>
                                 <div class="col-md-7">
                                     <div class="form pb-1 pb-md-4" style="z-index: 10">
                                         <input type="text" name="送付先郵便番号" class="form-control py-2 p-postal-code" id="postcode" placeholder="1234567（ハイフンありでも可）" required>
                                     </div>
                                 </div>
                                 <!-- 住所 -->
-                                <div class="col-md-4"><label for="site-address" class="col-form-label">送付先住所</label></div>
+                                <div class="col-md-4"><label for="site-address" class="col-form-label">送付先住所<span class="req-badge">必須</span></label></div>
                                 <div class="col-md-7">
                                     <div class="form pb-4" style="z-index: 10">
                                         <input type="text" name="送付先住所" class="form-control py-2 p-region p-locality p-street-address p-extended-address" id="site-address" required>
@@ -397,18 +396,18 @@
 
                             <div class="row justify-content-center">
                                 <div class="col-md-3">
-                                    <p class="col-form-label">利用予定</p>
+                                    <p class="col-form-label">利用予定<span class="req-badge">必須</span></p>
                                 </div>
                                 <div class="col-md-1"><label for="startDATE" class="col-form-label">開始</label></div>
                                 <div class="col-md-3">
                                     <div class="form pb-1 pb-md-4">
-                                        <input type="date" class="form-control py-2" name="利用_始" id="startDATE">
+                                        <input type="date" class="form-control py-2" name="利用_始" id="startDATE" required>
                                     </div>
                                 </div>
                                 <div class="col-md-1"><label for="endDATE" class="col-form-label">～終了</label></div>
                                 <div class="col-md-3">
                                     <div class="form pb-4">
-                                        <input type="date" class="form-control py-2" name="利用_終" id="endDATE">
+                                        <input type="date" class="form-control py-2" name="利用_終" id="endDATE" required>
                                     </div>
                                 </div>
 
@@ -447,19 +446,19 @@
                                 <div class="col-md-3"></div>
                                 
                                 <!--担当者-->
-                                <div class="col-md-4"><label for="manager-name" class="col-form-label">担当者名</label></div>
+                                <div class="col-md-4"><label for="manager-name" class="col-form-label">担当者名<span class="req-badge">必須</span></label></div>
                                 <div class="col-md-7">
                                     <div class="form pb-1 pb-md-4" style="z-index: 10">
                                         <input type="text" name="担当者_氏名" class="form-control py-2" id="manager-name" autocomplete="name" required>
                                     </div>
                                 </div>
-                                <div class="col-md-4"><label for="manager-email" class="col-form-label">メールアドレス</label></div>
+                                <div class="col-md-4"><label for="manager-email" class="col-form-label">メールアドレス<span class="req-badge">必須</span></label></div>
                                 <div class="col-md-7">
                                     <div class="form pb-1 pb-md-4" style="z-index: 10">
                                         <input type="email" name="email" class="form-control py-2" id="manager-email" required>
                                     </div>
                                 </div>
-                                <div class="col-md-4"><label for="manager-tel" class="col-form-label">電話番号</label></div>
+                                <div class="col-md-4"><label for="manager-tel" class="col-form-label">電話番号<span class="req-badge">必須</span></label></div>
                                 <div class="col-md-7">
                                     <div class="form pb-4" style="z-index: 10">
                                         <input type="text" name="担当者_電話番号" class="form-control py-2" id="manager-tel" autocomplete="tel-national" required>
@@ -470,17 +469,16 @@
                                     <h4 class="mb-4 mt-5">ご請求について</h4>
                                     <div class="border-bottom border-1 mb-4"></div>
                                     <p>電子請求：Eskerにて発行いたします。</p>
-                                    <p class="indent">※すべての項目が<span style="color: red;">入力必須</span>となっております。漏れのないようご入力ください。</p>
                                 </div>
 
-                                <div class="col-md-4 pb-md-4"><label for="site-code" class="col-form-label">納入先番号</label></div>
+                                <div class="col-md-4 pb-md-4"><label for="site-code" class="col-form-label">納入先番号<span class="req-badge">必須</span></label></div>
                                 <div class="col-md-7 pt-md-2">
                                     <div class="form" style="z-index: 10">
                                         <input type="text" name="工事番号または部門コード" class="form-control py-2" id="site-code" required>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <label for="納入担当者" class="col-form-label">納入担当者</label>
+                                    <label for="納入担当者" class="col-form-label">納入担当者<span class="req-badge">必須</span></label>
                                 </div>
                                 <div class="col-md-7">
                                     <div class="form pb-4" style="z-index: 10">

@@ -375,3 +375,13 @@ table tr {
 .file-drop__remove:hover {
     background: #f3c9c9;
 }
+
+/* ---------- 「必須」バッジ ---------- */
+.req-badge {
+    background-color: rgb(190, 0, 0);
+    color: #fff;
+    font-size: small;
+    font-weight: 600;
+    padding: 1px 5px;
+    margin-left: 24px;
+}
